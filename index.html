@@ -6,17 +6,203 @@
 <style>
 :root{--gold:#d7b56d;--gold2:#f2d99a}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#34463a,#111b19 62%);color:#f8f0dc;font-family:Tahoma,Arial,sans-serif;min-height:100vh}.app{width:min(100%,480px);min-height:100vh;margin:auto;padding:10px 12px 88px;background:linear-gradient(180deg,#1c2a25dd,#111a18f2);box-shadow:0 0 35px #0008;position:relative;overflow:hidden}.top{display:flex;align-items:center;justify-content:space-between;border:1px solid #b99651;border-radius:13px;padding:9px 11px;background:linear-gradient(135deg,#354438,#18241f)}.brand{font-size:19px;font-weight:bold;color:var(--gold2)}.level{font-size:11px;color:#d9c99e;margin-top:3px}.resources{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:9px 0}.res{background:#25332d;border:1px solid #6d603e;border-radius:9px;text-align:center;padding:7px 2px;font-size:12px}.res b{display:block;color:#f1d48b;font-size:14px;margin-top:3px}.section-title{display:flex;justify-content:space-between;align-items:center;color:var(--gold2);font-weight:bold;margin:12px 2px 7px}.section-title small{font-size:10px;color:#aab7aa;font-weight:normal}.kingdom{height:340px;border:1px solid #a88a4e;border-radius:15px;position:relative;overflow:hidden;background:linear-gradient(135deg,#536347,#344b3c 45%,#293b32);box-shadow:inset 0 0 35px #101a12}.kingdom:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(35deg,transparent 0 35px,#d1c18a10 36px 38px),radial-gradient(ellipse at 50% 50%,#8ca06a33,transparent 68%)}.river{position:absolute;width:150%;height:70px;left:-25%;top:215px;background:#427b83aa;transform:rotate(-13deg);border-block:2px solid #91c1ad66}.road{position:absolute;left:4%;top:51%;width:92%;height:16px;background:#c1a77988;transform:rotate(-15deg);border-radius:50%}.sprite{position:absolute;width:112px;height:105px;background-image:url('assets/buildings.webp');background-size:500% 400%;background-repeat:no-repeat;filter:drop-shadow(0 6px 4px #10140f99);cursor:pointer;transition:transform .18s}.sprite:active{transform:scale(1.08)}.s0{background-position:0% 0%}.s1{background-position:25% 0%}.s2{background-position:50% 0%}.s3{background-position:75% 0%}.s4{background-position:100% 0%}.s5{background-position:0% 33.333%}.s6{background-position:25% 33.333%}.s7{background-position:50% 33.333%}.s8{background-position:75% 33.333%}.s9{background-position:100% 33.333%}.s10{background-position:0% 66.666%}.s11{background-position:25% 66.666%}.s12{background-position:50% 66.666%}.s13{background-position:75% 66.666%}.s14{background-position:100% 66.666%}.s15{background-position:0% 100%}.s16{background-position:25% 100%}.s17{background-position:50% 100%}.s18{background-position:75% 100%}.s19{background-position:100% 100%}.maplabel{position:absolute;bottom:0;right:10%;font-size:10px;color:#fff;background:#15221ddd;border:1px solid #b99a5b;border-radius:8px;padding:3px 7px;white-space:nowrap}.bmain{width:145px;height:132px;right:31%;top:3%}.bmosque{right:4%;top:34%;width:105px;height:95px}.bmarket{left:1%;top:42%;width:105px;height:95px}.bbarracks{right:8%;bottom:1%;width:105px;height:95px}.bfarm{left:8%;bottom:0;width:110px;height:98px}.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mini button,.tab{border:1px solid #74623c;background:linear-gradient(145deg,#33443a,#1b2924);color:#f4e8c8;border-radius:11px;padding:9px 5px;font:inherit;font-size:12px}.bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:#101a18f5;border-top:1px solid #8d7446;z-index:5}.tab{padding:8px 2px;font-size:11px}.tab.active{background:linear-gradient(145deg,#8c713b,#514126);border-color:#e3c77d;color:#fff}.panel{display:none;margin-top:12px;background:#1b2926;border:1px solid #806b43;border-radius:13px;padding:12px}.panel.show{display:block}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.card{background:#293a32;border:1px solid #6d603e;border-radius:10px;padding:7px}.thumb{height:95px;background-image:url('assets/buildings.webp');background-size:500% 400%;background-repeat:no-repeat;border-radius:7px}.card strong{display:block;font-size:12px;margin:5px 0;color:#f3d996}.card small{color:#bdc8b8;font-size:10px}.card button,.action{margin-top:7px;width:100%;border:1px solid #c5a45c;background:linear-gradient(135deg,#80663a,#4e4128);color:white;border-radius:8px;padding:8px;font-weight:bold}.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{width:min(100%,390px);background:linear-gradient(160deg,#34463b,#17231f);border:1px solid #d0ad65;border-radius:16px;padding:15px}.dialog h3{color:var(--gold2);margin:0 0 8px}.dialog p{font-size:13px;color:#d5ddcf;line-height:1.7}.close{float:left;background:none;border:0;color:#fff;font-size:22px}.stats{display:flex;justify-content:space-between;color:#f1d48b;font-size:12px;margin:8px 0}.toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#263d30;border:1px solid #c7a45e;border-radius:10px;padding:9px 14px;z-index:20;display:none;font-size:12px}.toast.show{display:block}
 </style></head><body><main class="app">
-<header class="top"><div><div class="brand">⚜ الأندلس</div><div class="level">مملكة السلاطين · المستوى 12</div></div><div style="text-align:left;font-size:11px;color:#e9d39a">الملك<br><b style="font-size:14px">عبدالرحمن</b></div></header>
+<header class="top"><div><div class="brand">⚜ الأندلس</div><div class="level">مملكة السلاطين · المستوى <b id="kingdomLevel">1</b></div></div><div style="text-align:left;font-size:11px;color:#e9d39a">الملك<br><b style="font-size:14px">عبدالرحمن</b></div></header>
 <section class="resources"><div class="res">🪵 خشب<b id="wood">12,500</b></div><div class="res">🪨 حجر<b id="stone">8,200</b></div><div class="res">🪙 ذهب<b id="gold">5,600</b></div><div class="res">🌾 طعام<b id="food">9,300</b></div></section>
 <div class="section-title"><span>مملكتك</span><small>اضغط على أي مبنى لعرض التفاصيل</small></div><section class="kingdom"><div class="river"></div><div class="road"></div>
-<div class="sprite bmain s0" data-building="القلعة الرئيسية"><span class="maplabel">القلعة الرئيسية · Lv.12</span></div><div class="sprite bmosque s1" data-building="المسجد"><span class="maplabel">المسجد · Lv.4</span></div><div class="sprite bmarket s2" data-building="السوق"><span class="maplabel">السوق · Lv.5</span></div><div class="sprite bbarracks s3" data-building="الثكنة"><span class="maplabel">الثكنة · Lv.6</span></div><div class="sprite bfarm s5" data-building="المزرعة"><span class="maplabel">المزرعة · Lv.7</span></div></section>
-<section id="homePanel" class="panel show"><div class="section-title"><span>أوامر المملكة</span><small>إدارة سريعة</small></div><div class="mini"><button data-tab="build">🏗️ البناء</button><button data-tab="army">⚔️ الجيش</button><button data-tab="market">🛒 السوق</button></div><div class="stats"><span>قوة المملكة: 24,850</span><span>الطاقة: 86/100</span></div></section>
+<div class="sprite bmain s0" data-building="القلعة الرئيسية"><span class="maplabel">القلعة الرئيسية · Lv.1</span></div><div class="sprite bmosque s1" data-building="المسجد"><span class="maplabel">المسجد · Lv.1</span></div><div class="sprite bmarket s2" data-building="السوق"><span class="maplabel">السوق · Lv.1</span></div><div class="sprite bbarracks s3" data-building="الثكنة"><span class="maplabel">الثكنة · Lv.1</span></div><div class="sprite bfarm s5" data-building="المزرعة"><span class="maplabel">المزرعة · Lv.1</span></div></section>
+<section id="homePanel" class="panel show"><div class="section-title"><span>أوامر المملكة</span><small>إدارة سريعة</small></div><div class="mini"><button data-tab="build">🏗️ البناء</button><button data-tab="army">⚔️ الجيش</button><button data-tab="market">🛒 السوق</button></div><div class="stats"><span>قوة المملكة: <b id="kingdomPower">600</b></span><span>الإنتاج: <b id="productionSummary">طعام +35/د</b></span></div></section>
 <section id="buildPanel" class="panel"><div class="section-title"><span>قائمة البناء</span><small>20 مبنى متاحًا</small></div><div class="cards" id="buildingCards"></div></section>
-<section id="armyPanel" class="panel"><div class="section-title"><span>الجيش</span><small>إدارة القوات</small></div><div class="mini"><button onclick="toast('تم فتح تدريب المشاة')">🛡️ المشاة<br>1,250</button><button onclick="toast('تم فتح تدريب الفرسان')">🐎 الفرسان<br>420</button><button onclick="toast('تم فتح تدريب الرماة')">🏹 الرماة<br>860</button></div><button class="action" onclick="toast('بدأ تدريب 100 جندي — مدة التدريب 00:30')">تدريب الجنود</button></section>
+<section id="armyPanel" class="panel"><div class="section-title"><span>الجيش</span><small>إدارة القوات</small></div><div class="mini"><button>🛡️ المشاة<br><b id="infantryCount">0</b></button><button>🐎 الفرسان<br><b id="cavalryCount">0</b></button><button>🏹 الرماة<br><b id="archerCount">0</b></button></div><button class="action" id="trainButton">تدريب 100 جندي</button></section>
 <section id="marketPanel" class="panel"><div class="section-title"><span>السوق</span><small>التبادل التجاري</small></div><div class="mini"><button onclick="trade('wood')">شراء الخشب<br>100 ذهب</button><button onclick="trade('stone')">شراء الحجر<br>120 ذهب</button><button onclick="trade('food')">شراء الطعام<br>80 ذهب</button></div></section>
 <section id="tasksPanel" class="panel"><div class="section-title"><span>المهام اليومية</span><small>تقدم المملكة</small></div><p style="font-size:12px;color:#d6dfd2">• طوّر مبنى واحدًا — المكافأة 300 ذهب</p><p style="font-size:12px;color:#d6dfd2">• درّب 100 جندي — المكافأة 500 طعام</p><p style="font-size:12px;color:#d6dfd2">• اجمع الموارد — المكافأة 200 خشب</p><button class="action" onclick="toast('تم تحديث قائمة المهام')">تحديث المهام</button></section></main>
 <nav class="bottomnav"><button class="tab active" data-tab="home">🏰<br>المملكة</button><button class="tab" data-tab="build">🏗️<br>البناء</button><button class="tab" data-tab="army">⚔️<br>الجيش</button><button class="tab" data-tab="market">🛒<br>السوق</button><button class="tab" data-tab="tasks">📜<br>المهام</button></nav>
 <div class="modal" id="modal"><div class="dialog"><button class="close" onclick="closeModal()">×</button><h3 id="modalTitle">المبنى</h3><p id="modalDesc"></p><div class="stats"><span id="modalLevel">المستوى 1</span><span id="modalPower">القوة +120</span></div><button class="action" onclick="upgrade()">ترقية المبنى</button></div></div><div class="toast" id="toast"></div>
+
 <script>
-const buildings=[['القلعة الرئيسية','مركز المملكة وفتح مستويات البناء',0],['المسجد','يزيد رضا السكان ومكافآت المملكة',1],['السوق','تبادل وشراء الموارد',2],['الثكنة','تدريب جنود المشاة',3],['الإسطبلات','تدريب وحدات الفرسان',4],['المزرعة','إنتاج الطعام بمرور الوقت',5],['مخزن الأخشاب','إنتاج وتخزين الأخشاب',6],['مقلع الحجارة','إنتاج الحجارة',7],['منجم الذهب','إنتاج الذهب',8],['منجم الفضة','إنتاج الفضة',9],['المخزن','زيادة سعة تخزين الموارد',10],['صومعة الحبوب','حماية مخزون الطعام',11],['الورشة','صناعة الأدوات ومواد البناء',12],['مصنع الأسلحة','تجهيز الأسلحة والدروع',13],['أكاديمية التدريب','رفع كفاءة القوات',14],['القصر الملكي','مركز القرارات الملكية',15],['برج الحراسة','كشف الأخطار حول المملكة',16],['السور الدفاعي','رفع دفاعات المملكة',17],['الحديقة','تحسين ازدهار المملكة',18],['الميناء','فتح التجارة البحرية',19]];let selected=null,levels={};const cards=document.getElementById('buildingCards');buildings.forEach((b,i)=>{let el=document.createElement('article');el.className='card';el.innerHTML='<div class="thumb" style="background-position:'+((b[2]%5)*25)+'% '+(Math.floor(b[2]/5)*33.333)+'%"></div><strong>'+b[0]+'</strong><small>المستوى 1 · '+b[1]+'</small><button>التفاصيل</button>';el.querySelector('button').onclick=()=>openBuilding(b[0]);cards.appendChild(el)});function showTab(tab){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));let p=document.getElementById(tab+'Panel');if(p)p.classList.add('show');document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab))}document.querySelectorAll('[data-tab]').forEach(x=>x.addEventListener('click',()=>showTab(x.dataset.tab)));document.querySelectorAll('.sprite').forEach(x=>x.addEventListener('click',()=>openBuilding(x.dataset.building)));function openBuilding(name){selected=name;document.getElementById('modalTitle').textContent=name;let b=buildings.find(x=>x[0]===name),idx=buildings.indexOf(b),lv=levels[idx]||1;document.getElementById('modalDesc').textContent=b?b[1]:'مبنى رئيسي في المملكة.';document.getElementById('modalLevel').textContent='المستوى '+lv;document.getElementById('modalPower').textContent='القوة +'+(lv*120);document.getElementById('modal').classList.add('show')}function closeModal(){document.getElementById('modal').classList.remove('show')}function upgrade(){if(!selected)return;let idx=buildings.findIndex(x=>x[0]===selected);levels[idx]=(levels[idx]||1)+1;document.getElementById('modalLevel').textContent='المستوى '+levels[idx];document.getElementById('modalPower').textContent='القوة +'+(levels[idx]*120);toast('تمت ترقية '+selected+' إلى المستوى '+levels[idx])}function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}function trade(type){let map={wood:['wood','الخشب'],stone:['stone','الحجر'],food:['food','الطعام']},[id,label]=map[type],gold=document.getElementById('gold'),amount=Number(gold.textContent.replace(',',''));if(amount<100){toast('الذهب غير كافٍ');return}gold.textContent=(amount-100).toLocaleString('en-US');let el=document.getElementById(id);el.textContent=(Number(el.textContent.replace(',',''))+500).toLocaleString('en-US');toast('تم شراء 500 من '+label)}
+const buildings=[
+ ['القلعة الرئيسية','مركز المملكة وفتح مستويات البناء',0],
+ ['المسجد','يزيد رضا السكان ومكافآت المملكة',1],
+ ['السوق','تبادل وشراء الموارد',2],
+ ['الثكنة','تدريب جنود المشاة',3],
+ ['الإسطبلات','تدريب وحدات الفرسان',4],
+ ['المزرعة','إنتاج الطعام بمرور الوقت',5],
+ ['مخزن الأخشاب','إنتاج وتخزين الأخشاب',6],
+ ['مقلع الحجارة','إنتاج الحجارة',7],
+ ['منجم الذهب','إنتاج الذهب',8],
+ ['منجم الفضة','إنتاج الفضة',9],
+ ['المخزن','زيادة سعة تخزين الموارد',10],
+ ['صومعة الحبوب','حماية مخزون الطعام',11],
+ ['الورشة','صناعة الأدوات ومواد البناء',12],
+ ['مصنع الأسلحة','تجهيز الأسلحة والدروع',13],
+ ['أكاديمية التدريب','رفع كفاءة القوات',14],
+ ['القصر الملكي','مركز القرارات الملكية',15],
+ ['برج الحراسة','كشف الأخطار حول المملكة',16],
+ ['السور الدفاعي','رفع دفاعات المملكة',17],
+ ['الحديقة','تحسين ازدهار المملكة',18],
+ ['الميناء','فتح التجارة البحرية',19]
+];
+const STORAGE_KEY='andalus_kingdom_save_v1';
+const initialState={
+ resources:{wood:1800,stone:1500,gold:1200,food:2200},
+ levels:{0:1,1:1,2:1,3:1,5:1},
+ built:[0,1,2,3,5],
+ army:{infantry:0,cavalry:0,archers:0},
+ tasks:{upgrade:false,train:false,gather:false},
+ totals:{upgrades:0,trained:0,gathered:0},
+ lastTick:Date.now()
+};
+let state=loadState(),selectedId=0;
+const resourceNames={wood:'الخشب',stone:'الحجر',gold:'الذهب',food:'الطعام'};
+const resourceIds=['wood','stone','gold','food'];
+const $=id=>document.getElementById(id);
+function loadState(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if(saved&&saved.resources&&saved.levels&&Array.isArray(saved.built)){
+   return {...initialState,...saved,resources:{...initialState.resources,...saved.resources},
+    levels:{...initialState.levels,...saved.levels},army:{...initialState.army,...saved.army},
+    tasks:{...initialState.tasks,...saved.tasks},totals:{...initialState.totals,...saved.totals}};
+  }
+ }catch(e){}
+ return structuredClone(initialState);
+}
+function saveState(){state.lastTick=Date.now();localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}
+function number(v){return Math.floor(v).toLocaleString('en-US')}
+function level(id){return Number(state.levels[id]||0)}
+function cap(){return 10000+level(10)*5000}
+function rates(){
+ return {
+  wood:level(6)*45,
+  stone:level(7)*30,
+  gold:level(8)*18,
+  food:level(5)*35
+ };
+}
+function applyProduction(seconds){
+ const r=rates();
+ resourceIds.forEach(k=>{
+  const gain=r[k]*seconds/60;
+  state.resources[k]=Math.min(cap(),state.resources[k]+gain);
+  state.totals.gathered+=gain;
+ });
+}
+function syncClock(){
+ const now=Date.now(),elapsed=Math.max(0,Math.min(8*60*60,(now-(state.lastTick||now))/1000));
+ if(elapsed>0)applyProduction(elapsed);
+ state.lastTick=now;
+}
+function render(){
+ resourceIds.forEach(k=>$(k).textContent=number(state.resources[k]));
+ $('kingdomLevel').textContent=level(0);
+ $('kingdomPower').textContent=number(Object.values(state.levels).reduce((a,v)=>a+v*120,0)+state.army.infantry*2+state.army.cavalry*5+state.army.archers*3);
+ const r=rates();
+ $('productionSummary').textContent='خشب +'+r.wood+'/د · حجر +'+r.stone+'/د · ذهب +'+r.gold+'/د · طعام +'+r.food+'/د';
+ $('infantryCount').textContent=number(state.army.infantry);
+ $('cavalryCount').textContent=number(state.army.cavalry);
+ $('archerCount').textContent=number(state.army.archers);
+ document.querySelectorAll('.sprite').forEach(el=>{
+  const id=buildings.findIndex(b=>b[0]===el.dataset.building);
+  const label=el.querySelector('.maplabel');
+  if(id>=0&&label)label.textContent=buildings[id][0]+' · Lv.'+level(id);
+ });
+ renderCards();renderTasks();
+}
+function renderCards(){
+ const cards=$('buildingCards');cards.innerHTML='';
+ buildings.forEach((b,id)=>{
+  const isBuilt=state.built.includes(id),lv=level(id);
+  const el=document.createElement('article');el.className='card';
+  const thumb=document.createElement('div');thumb.className='thumb';
+  thumb.style.backgroundPosition=((b[2]%5)*25)+'% '+(Math.floor(b[2]/5)*33.333)+'%';
+  const title=document.createElement('strong');title.textContent=b[0];
+  const desc=document.createElement('small');desc.textContent=isBuilt?'المستوى '+lv+' · '+b[1]:'غير مبني · '+b[1];
+  const btn=document.createElement('button');btn.textContent=isBuilt?'التفاصيل':'إنشاء المبنى';
+  btn.addEventListener('click',()=>openBuilding(id));
+  el.append(thumb,title,desc,btn);cards.appendChild(el);
+ });
+}
+function costs(id,construct=false){
+ const lv=construct?0:level(id);
+ return {wood:Math.ceil(120*(lv+1)*(id===0?1.8:1)),
+ stone:Math.ceil(90*(lv+1)*(id===0?1.8:1)),
+ gold:Math.ceil(65*(lv+1)),
+ food:Math.ceil(45*(lv+1))};
+}
+function canAfford(cost){return resourceIds.every(k=>state.resources[k]>=cost[k])}
+function spend(cost){resourceIds.forEach(k=>state.resources[k]-=cost[k])}
+function costText(cost){return '🪵 '+number(cost.wood)+' · 🪨 '+number(cost.stone)+' · 🪙 '+number(cost.gold)+' · 🌾 '+number(cost.food)}
+function openBuilding(id){
+ selectedId=id;
+ const b=buildings[id],isBuilt=state.built.includes(id),lv=level(id);
+ $('modalTitle').textContent=b[0];
+ $('modalDesc').textContent=b[1]+(isBuilt?' · مبنى قائم في مملكتك.':' · يمكنك إنشاء هذا المبنى لتوسيع مملكتك.');
+ $('modalLevel').textContent=isBuilt?'المستوى '+lv:'لم يتم الإنشاء بعد';
+ $('modalPower').textContent=isBuilt?'القوة +'+(lv*120):'يفتح إنتاجًا وخدمات جديدة';
+ const btn=document.querySelector('#modal .action');
+ btn.textContent=isBuilt?'ترقية المبنى':'إنشاء المبنى';
+ const cost=costs(id,!isBuilt);
+ $('modalDesc').textContent+='\nالتكلفة: '+costText(cost);
+ $('modal').classList.add('show');
+}
+function upgrade(){
+ const id=selectedId,b=buildings[id],isBuilt=state.built.includes(id);
+ const cost=costs(id,!isBuilt);
+ if(!canAfford(cost)){toast('الموارد غير كافية. تحتاج: '+costText(cost));return}
+ if(isBuilt&&level(id)>=level(0)&&id!==0){toast('طوّر القلعة الرئيسية أولًا لفتح هذا المستوى');return}
+ spend(cost);
+ if(!isBuilt){state.built.push(id);state.levels[id]=1;toast('تم إنشاء '+b[0]);}
+ else{state.levels[id]=level(id)+1;state.totals.upgrades++;toast('تمت ترقية '+b[0]+' إلى المستوى '+level(id));}
+ saveState();render();openBuilding(id);
+}
+function closeModal(){$('modal').classList.remove('show')}
+function toast(msg){
+ const t=$('toast');t.textContent=msg;t.classList.add('show');
+ clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+function showTab(tab){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));
+ const panel=$(tab+'Panel');if(panel)panel.classList.add('show');
+ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));
+}
+document.querySelectorAll('[data-tab]').forEach(x=>x.addEventListener('click',()=>showTab(x.dataset.tab)));
+document.querySelectorAll('.sprite').forEach(x=>x.addEventListener('click',()=>{
+ const id=buildings.findIndex(b=>b[0]===x.dataset.building);if(id>=0)openBuilding(id);
+}));
+function trade(type){
+ const prices={wood:100,stone:120,food:80},cost=prices[type];
+ if(state.resources.gold<cost){toast('الذهب غير كافٍ');return}
+ state.resources.gold-=cost;state.resources[type]+=500;
+ if(state.resources[type]>cap()){state.resources[type]=cap();toast('وصل المخزون إلى سعته القصوى');}
+ else toast('تم شراء 500 من '+resourceNames[type]+' مقابل '+cost+' ذهب');
+ saveState();render();
+}
+function train(){
+ if(!state.built.includes(3)){toast('أنشئ الثكنة أولًا');return}
+ const cost={wood:100,stone:0,gold:150,food:400};
+ if(!canAfford(cost)){toast('الموارد غير كافية لتدريب 100 جندي');return}
+ spend(cost);state.army.infantry+=100;state.totals.trained+=100;
+ saveState();render();toast('اكتمل تدريب 100 جندي مشاة');
+}
+$('trainButton').addEventListener('click',train);
+function renderTasks(){
+ const p=$('tasksPanel');
+ p.innerHTML='<div class="section-title"><span>المهام اليومية</span><small>مكافآت المملكة</small></div>'+
+ taskRow('upgrade','طوّر مبنى واحدًا','300 ذهب',state.totals.upgrades>=1,()=>{state.resources.gold+=300;state.tasks.upgrade=true;})+
+ taskRow('train','درّب 100 جندي','500 طعام',state.totals.trained>=100,()=>{state.resources.food+=500;state.tasks.train=true;})+
+ taskRow('gather','اجمع 1,000 مورد','200 خشب',state.totals.gathered>=1000,()=>{state.resources.wood+=200;state.tasks.gather=true;});
+ p.querySelectorAll('[data-claim]').forEach(btn=>btn.addEventListener('click',()=>{
+  const key=btn.dataset.claim;
+  if(state.tasks[key])return;
+  const eligible=key==='upgrade'?state.totals.upgrades>=1:key==='train'?state.totals.trained>=100:state.totals.gathered>=1000;
+  if(!eligible){toast('أكمل شرط المهمة أولًا');return}
+  const rewards={upgrade:['gold',300],train:['food',500],gather:['wood',200]};
+  const [res,amount]=rewards[key];state.resources[res]+=amount;state.tasks[key]=true;saveState();render();toast('استلمت مكافأة المهمة');
+ }));
+}
+function taskRow(key,label,reward,eligible){
+ const done=state.tasks[key];
+ return '<div class="card" style="margin:8px 0"><strong>'+label+'</strong><small>المكافأة: '+reward+' · '+(done?'مكتملة':eligible?'جاهزة للاستلام':'لم تكتمل بعد')+'</small><button data-claim="'+key+'" '+(done||!eligible?'disabled':'')+'>'+(done?'تم الاستلام':eligible?'استلام المكافأة':'أكمل المهمة')+'</button></div>';
+}
+function tick(){applyProduction(10);state.lastTick=Date.now();saveState();render()}
+syncClock();render();saveState();setInterval(tick,10000);
 </script></body></html>
