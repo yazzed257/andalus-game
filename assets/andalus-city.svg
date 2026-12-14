@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1350">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7f9a58"/><stop offset=".48" stop-color="#b4ad76"/><stop offset="1" stop-color="#536e42"/></linearGradient>
+ <linearGradient id="stone" x2=".8" y2="1"><stop stop-color="#e6d5a8"/><stop offset=".5" stop-color="#bba477"/><stop offset="1" stop-color="#806b4e"/></linearGradient>
+ <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#235a8d"/><stop offset="1" stop-color="#102b52"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe49a"/><stop offset="1" stop-color="#9e6827"/></linearGradient>
+ <pattern id="pave" width="46" height="32" patternUnits="userSpaceOnUse"><path d="M0 0H46M0 16H46M0 32H46M23 0V16M0 16V32M46 16V32" fill="none" stroke="#8c7957" stroke-width="1.5" opacity=".55"/><path d="M2 2H21V14H2ZM25 18H44V30H25Z" fill="#eadbb8" opacity=".25"/></pattern>
+ <pattern id="grass" width="90" height="80" patternUnits="userSpaceOnUse"><path d="M10 60l8-14 5 13m30-32l6-12 6 15m13 43l7-13 6 13" stroke="#385a31" stroke-width="4" fill="none" opacity=".65"/><circle cx="30" cy="22" r="3" fill="#d6b65f"/><circle cx="68" cy="58" r="3" fill="#a7bd68"/></pattern>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="10"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <g id="tower"><rect x="-35" y="-10" width="70" height="110" rx="4" fill="url(#stone)" stroke="#725c42" stroke-width="5"/><path d="M-42 0L0-65 42 0Z" fill="url(#roof)" stroke="#d8b96e" stroke-width="5"/><path d="M-20 18v28m40-28v28" stroke="#5a4834" stroke-width="8"/><path d="M-8 55q8-20 16 0v30H-8Z" fill="#403426"/><path d="M-35 8H35" stroke="#f2e1b9" stroke-width="5"/><path d="M0-65v-25" stroke="#e5c56e" stroke-width="5"/><path d="M0-88q22 12 0 22q-22-10 0-22" fill="#27733e" stroke="#e7c85e" stroke-width="2"/></g>
+ <g id="house"><rect x="-48" y="-8" width="96" height="62" fill="url(#stone)" stroke="#796348" stroke-width="4"/><path d="M-56 0L0-48 56 0Z" fill="url(#roof)" stroke="#d5b46b" stroke-width="4"/><path d="M-13 54V20q13-24 26 0v34" fill="#4b3828"/><rect x="-39" y="12" width="13" height="18" fill="#4b6d76"/><rect x="26" y="12" width="13" height="18" fill="#4b6d76"/></g>
+</defs>
+<rect width="900" height="1350" fill="url(#sky)"/><path d="M0 0H900V250Q730 170 590 230T300 190T0 260Z" fill="#49683e"/><path d="M0 80Q170 10 290 120T560 90T900 140V300H0Z" fill="url(#grass)"/>
+<path d="M0 180Q180 250 300 190T570 200T900 165V1350H0Z" fill="#71834b"/><path d="M0 180Q180 250 300 190T570 200T900 165V1350H0Z" fill="url(#grass)"/>
+<!-- city outer stone curtain wall -->
+<path d="M65 310L450 205 835 310 850 1035 450 1200 50 1035Z" fill="#6d6047" stroke="#4c4836" stroke-width="28" filter="url(#shadow)"/>
+<path d="M65 310L450 205 835 310 850 1035 450 1200 50 1035Z" fill="none" stroke="#d5c39a" stroke-width="28"/>
+<path d="M65 310L450 205 835 310 850 1035 450 1200 50 1035Z" fill="none" stroke="#897653" stroke-width="8" stroke-dasharray="18 8"/>
+<!-- battlements and corner towers -->
+<g><use href="#tower" x="65" y="310"/><use href="#tower" x="835" y="310"/><use href="#tower" x="50" y="1035"/><use href="#tower" x="850" y="1035"/><use href="#tower" x="450" y="205"/><use href="#tower" x="450" y="1200"/></g>
+<!-- paved city ground -->
+<path d="M105 330L450 245 795 330 810 1005 450 1150 90 1005Z" fill="#b9a77e" stroke="#786747" stroke-width="8"/><path d="M105 330L450 245 795 330 810 1005 450 1150 90 1005Z" fill="url(#pave)" opacity=".9"/>
+<!-- broad radiating streets -->
+<g fill="none" stroke-linecap="round"><path d="M450 760L450 325" stroke="#e9d9b5" stroke-width="76"/><path d="M450 760L150 500" stroke="#e9d9b5" stroke-width="66"/><path d="M450 760L750 500" stroke="#e9d9b5" stroke-width="66"/><path d="M450 760L180 1000" stroke="#e9d9b5" stroke-width="70"/><path d="M450 760L730 1000" stroke="#e9d9b5" stroke-width="70"/></g>
+<g fill="none" stroke="#8e7955" stroke-width="3" opacity=".65"><path d="M450 760L450 325M450 760L150 500M450 760L750 500M450 760L180 1000M450 760L730 1000"/></g>
+<!-- central plaza and fountain -->
+<path d="M330 680L450 620 570 680 570 815 450 875 330 815Z" fill="#d8c69b" stroke="#8a754e" stroke-width="10"/><path d="M350 690L450 642 550 690 550 805 450 852 350 805Z" fill="url(#pave)" stroke="#f1e4c3" stroke-width="7"/>
+<ellipse cx="450" cy="750" rx="55" ry="34" fill="#3e8d9a" stroke="#d8b96e" stroke-width="9"/><ellipse cx="450" cy="750" rx="30" ry="18" fill="#75c1bd"/><path d="M450 750v-60m-18 32q18-40 36 0" fill="none" stroke="#c8e5d4" stroke-width="8"/>
+<!-- grand alcazar on upper center -->
+<g filter="url(#shadow)">
+ <path d="M270 490L450 390 630 490V675L450 760 270 675Z" fill="#a88e63" stroke="#69563e" stroke-width="8"/>
+ <path d="M285 490L450 405 615 490V650L450 730 285 650Z" fill="url(#stone)" stroke="#e5d2a4" stroke-width="8"/>
+ <rect x="335" y="475" width="230" height="175" fill="#d7c39a" stroke="#806847" stroke-width="8"/>
+ <path d="M315 490L450 355 585 490Z" fill="url(#roof)" stroke="#e1bd6c" stroke-width="9"/>
+ <path d="M365 485L450 415 535 485Z" fill="#16416d" stroke="#e4c06c" stroke-width="7"/>
+ <path d="M420 650V550q30-65 60 0v100" fill="#493625" stroke="#f1dcae" stroke-width="8"/>
+ <path d="M360 525v-45q22-45 44 0v45m92 0v-45q22-45 44 0v45" fill="#496d76" stroke="#806344" stroke-width="6"/>
+ <g><use href="#tower" x="310" y="480"/><use href="#tower" x="590" y="480"/><use href="#tower" x="450" y="390"/></g>
+ <path d="M450 355v-45" stroke="#e7c96d" stroke-width="7"/><path d="M450 310q40 20 0 40q-40-20 0-40" fill="#287341" stroke="#e4c56a" stroke-width="3"/>
+</g>
+<!-- mosque right lower -->
+<g filter="url(#shadow)"><path d="M600 800L735 740 830 800V925L710 985 590 925Z" fill="#d7c39b" stroke="#7d694b" stroke-width="7"/><path d="M590 800L710 730 830 800" fill="none" stroke="#f1dfb8" stroke-width="12"/><path d="M650 795q60-95 120 0" fill="#b98a32" stroke="#f3d078" stroke-width="9"/><path d="M650 800V910h120V800" fill="url(#stone)" stroke="#7a6346" stroke-width="7"/><path d="M690 910V850q20-42 40 0v60" fill="#453626"/><path d="M785 820V680h30v240h-30Z" fill="url(#stone)" stroke="#745d3e" stroke-width="5"/><path d="M778 680l22-60 22 60Z" fill="url(#roof)" stroke="#e1c06b" stroke-width="5"/><path d="M800 620v-25" stroke="#f4d17a" stroke-width="4"/></g>
+<!-- market left lower -->
+<g filter="url(#shadow)"><path d="M100 730L260 660 340 710 180 795Z" fill="#9b7952" stroke="#e1c89a" stroke-width="7"/><path d="M110 710l45-55 45 35-45 55Z" fill="#a9432c"/><path d="M180 680l45-55 45 35-45 55Z" fill="#d8a64e"/><path d="M250 700l45-50 42 35-45 50Z" fill="#a9432c"/><path d="M105 750l220-100" stroke="#f3d59a" stroke-width="7"/></g>
+<!-- barracks right middle -->
+<g filter="url(#shadow)"><use href="#house" x="690" y="570"/><use href="#house" x="760" y="615"/><path d="M640 625h170v70H640Z" fill="#b69d70" stroke="#776044" stroke-width="7"/><path d="M650 625l75-55 75 55Z" fill="url(#roof)" stroke="#d5b66c" stroke-width="6"/><path d="M710 695v-38q15-28 30 0v38" fill="#493626"/></g>
+<!-- farms lower left -->
+<g><path d="M95 925L255 860 345 915 185 995Z" fill="#9caa57" stroke="#e6d2a4" stroke-width="8"/><path d="M110 930l145-58m-125 80l145-58m-125 80l145-58" stroke="#d5b55b" stroke-width="9"/><path d="M130 900v65m35-80v65m35-80v65m35-80v65m35-80v65" stroke="#52733a" stroke-width="6"/></g>
+<!-- homes and gardens around blocks -->
+<g filter="url(#shadow)"><use href="#house" x="230" y="570"/><use href="#house" x="360" y="900"/><use href="#house" x="540" y="930"/><use href="#house" x="300" y="1050"/><use href="#house" x="620" y="1050"/><use href="#house" x="165" y="835"/></g>
+<!-- palms and cypress -->
+<g stroke="#51462d" stroke-width="8" fill="#35623a"><path d="M140 420v90m0-90q-55-55-75-20q45-5 75 20q-20-65 15-75q-10 45-15 75q50-45 75-15q-45 5-75 15"/><path d="M760 420v90m0-90q-55-55-75-20q45-5 75 20q-20-65 15-75q-10 45-15 75q50-45 75-15q-45 5-75 15"/><path d="M120 1060v90m0-90q-55-55-75-20q45-5 75 20q-20-65 15-75q-10 45-15 75q50-45 75-15q-45 5-75 15"/><path d="M770 1060v90m0-90q-55-55-75-20q45-5 75 20q-20-65 15-75q-10 45-15 75q50-45 75-15q-45 5-75 15"/></g>
+<!-- ornamental flower beds -->
+<g fill="#b74f65"><circle cx="300" cy="820" r="9"/><circle cx="325" cy="840" r="8"/><circle cx="565" cy="860" r="9"/><circle cx="585" cy="840" r="8"/><circle cx="380" cy="980" r="8"/><circle cx="510" cy="1010" r="8"/></g>
+<!-- front monumental gate -->
+<g filter="url(#shadow)"><path d="M340 1140V1050q110-155 220 0v90Z" fill="url(#stone)" stroke="#6d573b" stroke-width="10"/><path d="M395 1140v-85q55-90 110 0v85Z" fill="#493625" stroke="#d9c18f" stroke-width="9"/><path d="M330 1040l120-75 120 75" fill="none" stroke="#e6d3a5" stroke-width="13"/><path d="M450 965v-40" stroke="#e5c66c" stroke-width="6"/><path d="M450 925q30 15 0 30q-30-15 0-30" fill="#287341"/></g>
+<path d="M450 1140L450 1350" stroke="#e7d7b4" stroke-width="90"/><path d="M450 1140L450 1350" stroke="#9d8a64" stroke-width="3" stroke-dasharray="14 12"/>
+<!-- river outside walls -->
+<path d="M0 1230Q180 1180 300 1250T620 1260T900 1210V1350H0Z" fill="#397d83" stroke="#a7c6a6" stroke-width="9"/><path d="M0 1260q200-40 350 15t550-25" fill="none" stroke="#a4d3c6" stroke-width="7" opacity=".6"/>
+</svg>
