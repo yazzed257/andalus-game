@@ -2,354 +2,101 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#101b1a"><title>الأندلس | مملكة السلاطين</title>
+<meta name="theme-color" content="#082b3a"><title>هامور شابك | الميناء</title>
 <style>
-:root{--gold:#d7b56d;--gold2:#f2d99a}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#34463a,#111b19 62%);color:#f8f0dc;font-family:Tahoma,Arial,sans-serif;min-height:100vh}.app{width:min(100%,480px);min-height:100vh;margin:auto;padding:10px 12px 88px;background:linear-gradient(180deg,#1c2a25dd,#111a18f2);box-shadow:0 0 35px #0008;position:relative;overflow:hidden}.top{display:flex;align-items:center;justify-content:space-between;border:1px solid #b99651;border-radius:13px;padding:9px 11px;background:linear-gradient(135deg,#354438,#18241f)}.brand{font-size:19px;font-weight:bold;color:var(--gold2)}.level{font-size:11px;color:#d9c99e;margin-top:3px}.resources{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:9px 0}.res{background:#25332d;border:1px solid #6d603e;border-radius:9px;text-align:center;padding:7px 2px;font-size:12px}.res b{display:block;color:#f1d48b;font-size:14px;margin-top:3px}.section-title{display:flex;justify-content:space-between;align-items:center;color:var(--gold2);font-weight:bold;margin:12px 2px 7px}.section-title small{font-size:10px;color:#aab7aa;font-weight:normal}.kingdom{height:590px;border:1px solid #b99a5b;border-radius:16px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 48% 45%,#6c8050 0%,#435d3e 48%,#253b31 100%);box-shadow:inset 0 0 45px #101a12,0 8px 24px #0007;isolation:isolate}.kingdom:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#e3d29b13,transparent 35%,#071a161c),repeating-linear-gradient(32deg,transparent 0 43px,#d5c58b0d 44px 46px);z-index:-1}.city-caption{position:absolute;top:10px;right:12px;padding:6px 10px;border:1px solid #c6a968;border-radius:20px;background:#14231bdc;color:#f3d995;font-size:10px;z-index:4}.city-compass{position:absolute;left:12px;top:10px;color:#f0d38d;font-size:20px;text-shadow:0 2px 5px #000;z-index:4}.city-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:9px 0 12px}.city-actions button{border:1px solid #92784a;border-radius:12px;background:linear-gradient(145deg,#394a3d,#192720);color:#f5e5bd;padding:8px 2px;font:inherit;font-size:11px;box-shadow:0 3px 7px #0005}.city-actions b{display:block;font-size:18px;margin-bottom:3px}.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mini button,.tab{border:1px solid #74623c;background:linear-gradient(145deg,#33443a,#1b2924);color:#f4e8c8;border-radius:11px;padding:9px 5px;font:inherit;font-size:12px}.bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:#101a18f5;border-top:1px solid #8d7446;z-index:5}.tab{padding:8px 2px;font-size:11px}.tab.active{background:linear-gradient(145deg,#8c713b,#514126);border-color:#e3c77d;color:#fff}.panel{display:none;margin-top:12px;background:#1b2926;border:1px solid #806b43;border-radius:13px;padding:12px}.panel.show{display:block}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.card{background:#293a32;border:1px solid #6d603e;border-radius:10px;padding:7px}.thumb{height:95px;background:linear-gradient(145deg,#35483b,#1d2b25);border-radius:7px}.card strong{display:block;font-size:12px;margin:5px 0;color:#f3d996}.card small{color:#bdc8b8;font-size:10px}.card button,.action{margin-top:7px;width:100%;border:1px solid #c5a45c;background:linear-gradient(135deg,#80663a,#4e4128);color:white;border-radius:8px;padding:8px;font-weight:bold}.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{width:min(100%,390px);background:linear-gradient(160deg,#34463b,#17231f);border:1px solid #d0ad65;border-radius:16px;padding:15px}.dialog h3{color:var(--gold2);margin:0 0 8px}.dialog p{font-size:13px;color:#d5ddcf;line-height:1.7}.close{float:left;background:none;border:0;color:#fff;font-size:22px}.stats{display:flex;justify-content:space-between;color:#f1d48b;font-size:12px;margin:8px 0}.toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#263d30;border:1px solid #c7a45e;border-radius:10px;padding:9px 14px;z-index:20;display:none;font-size:12px}.toast.show{display:block}
- 
-
-/* Full mobile strategy-game HUD and menu treatment */
-body{background:#130d0b url('') center/cover fixed}
-.app{padding:0 0 122px;background:linear-gradient(180deg,#271710,#171b17 180px,#111b18 100%);overflow:visible;min-height:100vh}
-.game-hud{padding:8px 12px 7px;background:linear-gradient(180deg,#5b2c19,#2d1712 65%,#451f16);border-bottom:3px solid #9d6937;box-shadow:0 3px 10px #0009}
-.hud-top,.hud-power{display:flex;align-items:center;justify-content:space-between}
-.player-badge{display:flex;align-items:center;gap:8px;font-size:13px}.player-badge .avatar{width:43px;height:43px;display:grid;place-items:center;border:2px solid #d7ae60;border-radius:8px;background:linear-gradient(145deg,#7e3827,#301713);font-size:24px}.player-badge small{display:block;color:#f1d5a0;font-size:10px;margin-top:3px}
-.hud-rank{font-size:28px;color:#f5cf6f;text-shadow:0 2px 4px #000}
-.hud-power{margin:7px -12px -7px;padding:7px 12px;background:linear-gradient(90deg,#62251a,#a03a24,#612016);border-top:1px solid #bd8550;color:#f6d9a0;font-size:11px}
-.hud-power b{font-size:14px;color:#fff1c8}
-.resources{gap:0;margin:0;padding:5px 7px;background:linear-gradient(180deg,#62251a,#3a1b16);border-bottom:1px solid #a77b4a}
-.res{position:relative;border:0;border-inline-start:1px solid #9c6440;border-radius:0;background:transparent;padding:5px 1px;color:#f4dfb6;font-size:10px}
-.res b{font-size:13px;color:#ffe2a1;margin:2px 0}.res small{position:absolute;top:4px;right:5px;color:#9ee28b;font-size:9px}
-.city-heading{display:flex;justify-content:space-between;align-items:center;padding:9px 13px 7px;color:#f4d99d;font-size:13px}.city-heading small{font-size:10px;color:#d1c4a7}
-.kingdom{height:calc(100vw * 1.43);max-height:720px;min-height:540px;border-radius:0;border-inline:0;border-top:2px solid #b58b4e;border-bottom:2px solid #9c7440;box-shadow:inset 0 0 50px #2c1b12aa;overflow:hidden;background:#c5b28b}
-.kingdom:before{inset:-25%;transform:perspective(700px) rotateX(52deg) rotateZ(-9deg) scale(1.45);background-color:#bcae8d;background-image:linear-gradient(45deg,#8f8063 1px,transparent 1px),linear-gradient(-45deg,#8f8063 1px,transparent 1px),linear-gradient(45deg,transparent 47%,#e0d0ad 48%,#e0d0ad 52%,transparent 53%),linear-gradient(-45deg,transparent 47%,#e0d0ad 48%,#e0d0ad 52%,transparent 53%);background-size:38px 38px;opacity:1}
-
-.city-caption{top:10px;right:50%;transform:translateX(50%);font-size:11px;background:#42271eeF;border-color:#d2a85d}
-.city-compass{display:none}
-
-
-
-.city-side{position:absolute;top:19%;display:flex;flex-direction:column;gap:12px;z-index:8}
-.city-side.left{left:8px}.city-side.right{right:8px}
-.city-side button{width:47px;height:48px;border:1px solid #d6a75c;border-radius:12px;background:linear-gradient(145deg,#773c24,#321912);box-shadow:0 3px 8px #0009;color:#ffe3a6;font-size:21px}
-.city-side small{display:block;font-size:8px;color:#f4d7a0}
-.city-quest{position:absolute;bottom:7px;left:8px;right:8px;z-index:9;padding:9px 12px;border:1px solid #b98a4c;border-radius:8px;background:linear-gradient(90deg,#4b261b,#271710ee);color:#f7e3b8;font-size:11px;box-shadow:0 3px 9px #0008}
-.city-quest b{float:left;font-size:18px}
-#homePanel{margin:0;padding:5px 12px;border:0;border-radius:0;background:#251710;color:#f4d9a5}
-#homePanel .city-summary{display:flex;justify-content:space-between;font-size:10px}
-#homePanel .city-summary b{color:#fff0bf}
-.panel:not(#homePanel){position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:122px;width:min(100% - 18px,460px);max-height:54vh;overflow:auto;margin:0;padding:14px;background:linear-gradient(160deg,#3c251b,#17241f);border:2px solid #bd9255;border-radius:15px;box-shadow:0 0 0 100vmax #0009,0 10px 30px #000}
-.panel:not(#homePanel):not(.show){display:none}
-.panel .section-title{color:#f3d69c}
-.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{background:linear-gradient(145deg,#3c4030,#202a23);border-color:#98764a}
-.thumb{height:100px;background-color:#b9aa88;background-blend-mode:multiply}
-.card button,.action{background:linear-gradient(180deg,#a46a35,#63391f);border-color:#e1bd78;color:#fff3d5}
-.mini button{background:linear-gradient(145deg,#56321f,#222c24);border-color:#ad844d}
-.chat-strip{position:fixed;bottom:74px;left:50%;transform:translateX(-50%);width:min(100%,480px);padding:7px 10px;background:linear-gradient(90deg,#4a2118,#9b3724,#4a2118);border-top:1px solid #bd8752;border-bottom:1px solid #9a6138;color:#f4dfbd;font-size:10px;white-space:nowrap;overflow:hidden;z-index:16}
-.bottomnav{bottom:0;padding:7px 8px calc(7px + env(safe-area-inset-bottom));gap:4px;background:linear-gradient(180deg,#4b251a,#20130f);border-top:2px solid #b27d47}
-.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;border-radius:9px;border:1px solid #92663e;background:linear-gradient(145deg,#533323,#271b16);color:#f3d9a7;font-size:20px;padding:4px 2px}
-.tab small{font-size:10px;color:#f4e5c5}
-.tab.active{background:linear-gradient(145deg,#9b713e,#57391f);border:2px solid #e3c078;box-shadow:inset 0 0 12px #f3d38b44}
-.modal{z-index:30}
-.toast{z-index:40}
-@media(min-width:481px){.kingdom{height:680px}}
-
-
-
-/* Step 1 — terrain viewport and independent map camera */
-.kingdom.map-viewport{position:relative;height:calc(100vw * 1.43);min-height:550px;max-height:780px;overflow:hidden;border-radius:0;border:0;background:#8f8968;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-.kingdom.map-viewport:active{cursor:grabbing}
-.kingdom.map-viewport:before{display:none}
-.map-camera{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform;touch-action:none}
-.map-terrain{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
-@media(min-width:481px){.kingdom.map-viewport{height:680px}}
-/* Building plots are intentionally empty in Step 1. */
-#cityMap,.city-side,.city-caption,.city-compass,.city-quest{display:none!important}
-
-
-/* Integrated isolated isometric building assets over the terrain image */
-.map-camera{overflow:visible}
-.map-objects{position:absolute;inset:0;pointer-events:none}
-.map-building{position:absolute;transform:translate(-50%,-50%);width:25%;height:16%;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;flex-direction:column;pointer-events:auto;cursor:pointer;z-index:3;touch-action:manipulation}
-.map-building img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 7px 5px #21170d99);pointer-events:none;user-select:none;-webkit-user-drag:none}
-.map-building.outside{width:21%;height:13%;z-index:2}
-.map-building-label{position:absolute;bottom:-5px;right:50%;transform:translateX(50%);white-space:nowrap;max-width:150%;padding:4px 7px;border:1px solid #d4b16a;border-radius:8px;background:linear-gradient(180deg,#51301e,#241710);color:#fff0c9;font:10px Tahoma,Arial,sans-serif;box-shadow:0 2px 6px #0009;text-shadow:0 1px 2px #000}
-.map-building.locked .map-building-label{border-color:#8d8878;color:#d5d0c1}
-.plot-marker{display:grid;place-items:center;width:38px;height:38px;border:2px dashed #f1d69a;border-radius:50%;background:#34261dcc;color:#ffe2a1;font-size:24px;box-shadow:0 3px 9px #0008}
-.map-building.locked .plot-marker{border-color:#aaa18b;background:#25241fcc;font-size:18px}
-.map-building:focus-visible{outline:2px solid #ffdf91;outline-offset:3px;border-radius:10px}
-.thumb{background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important}
-@media(max-width:380px){.map-building{width:27%;height:15%}.map-building.outside{width:22%;height:12%}.map-building-label{font-size:8px;padding:3px 5px}}
-
-</style></head><body><main class="app">
-<header class="game-hud"><div class="hud-top"><div class="player-badge"><span class="avatar">👑</span><span><b>عبدالرحمن</b><small>المستوى 14 · VIP 3</small></span></div><div class="hud-rank">🏆</div></div><div class="hud-power"><span>⚔️ قوة المملكة <b id="kingdomPowerHud">600</b></span><span>⚜ الأندلس · Lv.<b id="kingdomLevel">1</b></span></div></header>
-<section class="resources"><div class="res">🪵 خشب<b id="wood">1,800</b><small>+</small></div><div class="res">🪨 حجر<b id="stone">1,500</b><small>+</small></div><div class="res">🪙 ذهب<b id="gold">1,200</b><small>+</small></div><div class="res">🌾 طعام<b id="food">2,200</b><small>+</small></div></section>
-<div class="city-heading"><b>🏰 عاصمة الأندلس</b><small>اضغط على المبنى لإدارته</small></div><section class="kingdom map-viewport" id="mapViewport" aria-label="خريطة المملكة القابلة للتحريك والتكبير"><div class="map-camera" id="mapCamera"><img class="map-terrain" src="assets/terrain-base.webp" alt="تضاريس مدينة الأندلس"/><div class="map-objects" id="mapObjects"></div></div></section>
-
-<section id="homePanel" class="panel show"><div class="city-summary"><span>الإنتاج: <b id="productionSummary">طعام +35/د</b></span><span>قوة المملكة: <b id="kingdomPowerSummary">600</b></span></div></section>
-<section id="buildPanel" class="panel"><div class="section-title"><span>قائمة البناء</span><small>20 مبنى متاحًا</small></div><div class="cards" id="buildingCards"></div></section>
-<section id="armyPanel" class="panel"><div class="section-title"><span>الجيش</span><small>إدارة القوات</small></div><div class="mini"><button>🛡️ المشاة<br><b id="infantryCount">0</b></button><button>🐎 الفرسان<br><b id="cavalryCount">0</b></button><button>🏹 الرماة<br><b id="archerCount">0</b></button></div><button class="action" id="trainButton">تدريب 100 جندي</button></section>
-<section id="marketPanel" class="panel"><div class="section-title"><span>السوق</span><small>التبادل التجاري</small></div><div class="mini"><button onclick="trade('wood')">شراء الخشب<br>100 ذهب</button><button onclick="trade('stone')">شراء الحجر<br>120 ذهب</button><button onclick="trade('food')">شراء الطعام<br>80 ذهب</button></div></section>
-<section id="tasksPanel" class="panel"><div class="section-title"><span>المهام اليومية</span><small>تقدم المملكة</small></div><p style="font-size:12px;color:#d6dfd2">• طوّر مبنى واحدًا — المكافأة 300 ذهب</p><p style="font-size:12px;color:#d6dfd2">• درّب 100 جندي — المكافأة 500 طعام</p><p style="font-size:12px;color:#d6dfd2">• اجمع الموارد — المكافأة 200 خشب</p><button class="action" onclick="toast('تم تحديث قائمة المهام')">تحديث المهام</button></section></main>
-<div class="chat-strip">📣 أخبار المملكة: أهلاً بك في عاصمة الأندلس</div><nav class="bottomnav"><button class="tab active" data-tab="home"><span>🏰</span><small>المملكة</small></button><button class="tab" data-tab="build"><span>🏗️</span><small>البناء</small></button><button class="tab" data-tab="army"><span>⚔️</span><small>الجيش</small></button><button class="tab" data-tab="market"><span>🛒</span><small>السوق</small></button><button class="tab" data-tab="tasks"><span>📜</span><small>المهام</small></button></nav>
-<div class="modal" id="modal"><div class="dialog"><button class="close" onclick="closeModal()">×</button><h3 id="modalTitle">المبنى</h3><p id="modalDesc"></p><div class="stats"><span id="modalLevel">المستوى 1</span><span id="modalPower">القوة +120</span></div><button class="action" onclick="upgrade()">ترقية المبنى</button></div></div><div class="toast" id="toast"></div>
-
+:root{--gold:#f4ca72;--cream:#fff0ce;--sea:#087b9a;--deep:#082b3a;--wood:#70401f;--panel:#153b49}
+*{box-sizing:border-box}body{margin:0;background:#061e2a;color:var(--cream);font-family:Tahoma,Arial,sans-serif}
+.app{width:min(100%,520px);min-height:100vh;margin:auto;background:linear-gradient(#123e50,#082b3a 55%,#061f2a);padding-bottom:84px;overflow:hidden;box-shadow:0 0 30px #0008}
+header{padding:12px 13px 9px;background:linear-gradient(145deg,#174e60,#092b3a);border-bottom:2px solid #b88943}
+.brand{display:flex;align-items:center;justify-content:space-between}.brand strong{font-size:21px;color:var(--gold);text-shadow:0 2px 4px #000}.player{font-size:11px;color:#d7e8e8}
+.resources{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:11px}.res{border:1px solid #967346;border-radius:9px;background:linear-gradient(145deg,#234c56,#102f3c);padding:6px 2px;text-align:center;font-size:10px;color:#d8e6df}.res b{display:block;font-size:14px;color:#ffe09a;margin-top:3px}
+.headline{display:flex;justify-content:space-between;align-items:center;padding:11px 13px 7px}.headline b{color:var(--gold);font-size:14px}.headline small{color:#b9d1d0;font-size:10px}
+.harbor{position:relative;margin:0 9px;height:470px;border:2px solid #a97a42;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#69c4d2 0%,#238da5 36%,#08627d 37%,#06445f 100%);box-shadow:inset 0 0 35px #062c3c,0 7px 18px #0007}
+.sun{position:absolute;top:24px;left:35px;width:48px;height:48px;border-radius:50%;background:#ffe4a0;box-shadow:0 0 35px #fff0ad}
+.island{position:absolute;bottom:112px;left:-8%;width:116%;height:175px;background:linear-gradient(160deg,#b7a16d,#6e7852 65%,#4d6049);clip-path:polygon(0 35%,15% 10%,34% 0,52% 12%,72% 4%,100% 29%,100% 100%,0 100%);border-top:7px solid #d8c18a}
+.waterline{position:absolute;inset:37% 0 0;background:repeating-linear-gradient(174deg,transparent 0 27px,#a8e5e533 28px 30px);opacity:.75}
+.dock{position:absolute;bottom:76px;left:0;right:0;height:45px;background:repeating-linear-gradient(90deg,#8b542d 0 28px,#b57a43 29px 33px);border-block:5px solid #54351f;transform:skewY(-2deg);box-shadow:0 8px 10px #002b3a99}
+.building{position:absolute;z-index:3;bottom:111px;width:29%;height:170px;display:flex;align-items:end;justify-content:center;filter:drop-shadow(0 7px 5px #1a293388);cursor:pointer}
+.building svg{width:100%;height:100%;overflow:visible}.building:active{transform:scale(.97)}
+.ship{position:absolute;z-index:4;width:30%;height:115px;bottom:13px;filter:drop-shadow(0 6px 4px #002b3a99);animation:bob 3.5s ease-in-out infinite}
+.ship:nth-of-type(2){animation-delay:-1.3s}.ship:nth-of-type(3){animation-delay:-2.1s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+.b1{right:4%;height:170px}.b2{right:36%;height:150px;width:30%}.b3{left:3%;height:200px;width:26%}
+.boat1{left:4%}.boat2{left:36%;width:29%;bottom:4px}.boat3{right:4%;width:33%;bottom:15px}
+.tag{position:absolute;bottom:-5px;right:50%;transform:translateX(50%);white-space:nowrap;padding:5px 8px;background:#183b43;border:1px solid #e0b66b;border-radius:7px;color:#ffe8b8;font-size:10px;box-shadow:0 2px 5px #0008}
+.building .tag{bottom:-18px}.scene-tip{position:absolute;top:10px;right:10px;z-index:8;padding:7px 9px;border-radius:8px;background:#082b3add;border:1px solid #d1ad68;font-size:10px}
+.section{padding:12px}.section-title{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 9px;color:var(--gold);font-weight:bold;font-size:14px}.section-title small{font-weight:normal;color:#a9c8ca;font-size:10px}
+.shipyard{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ship-card{background:linear-gradient(160deg,#1c4a58,#102e3b);border:1px solid #916f43;border-radius:11px;padding:7px 5px;text-align:center;min-width:0}.ship-card svg{width:100%;height:75px}.ship-card b{display:block;font-size:11px;color:#ffe0a0}.ship-card small{font-size:9px;color:#b8d0d0;display:block;margin:4px 0}.ship-card button,.action{width:100%;border:1px solid #e0bb70;border-radius:8px;background:linear-gradient(#b47a39,#70451f);color:#fff2d2;padding:8px 4px;font-weight:bold;font-family:inherit;font-size:10px}
+.info{margin:0 12px 12px;padding:11px;border-radius:11px;border:1px solid #628c87;background:#123846;font-size:11px;line-height:1.7;color:#d4e5db}
+.nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:7px 9px calc(7px + env(safe-area-inset-bottom));background:#08232e;border-top:1px solid #9b7543}
+.nav button{border:1px solid #735b39;border-radius:8px;background:#173b46;color:#f3dcae;padding:7px 2px;font:inherit;font-size:10px}.nav button span{display:block;font-size:19px;margin-bottom:3px}
+.modal{display:none;position:fixed;inset:0;z-index:20;background:#00131dcc;align-items:end;justify-content:center;padding:12px}.modal.show{display:flex}.dialog{width:min(100%,480px);padding:16px;border:1px solid #d5ad63;border-radius:16px;background:linear-gradient(160deg,#1c4c59,#092b39);box-shadow:0 0 35px #0009}.dialog h3{margin:0 0 7px;color:var(--gold)}.dialog p{font-size:12px;line-height:1.8;color:#d4e5df}.dialog .action{font-size:12px;margin-top:6px}.close{float:left;border:0;background:none;color:white;font-size:22px}
+.toast{position:fixed;z-index:30;top:12px;left:50%;transform:translateX(-50%);display:none;padding:10px 15px;border:1px solid #e1bd75;border-radius:9px;background:#153e48;color:#fff0c8;font-size:12px;white-space:nowrap}.toast.show{display:block}
+@media(min-width:480px){.harbor{height:520px}.building{bottom:125px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="shipyard" viewBox="0 0 180 180">
+<path d="M12 145 88 164 169 137 91 119Z" fill="#76502d" stroke="#422b1c" stroke-width="4"/><path d="M28 142V78l53-32 67 31v63l-65 25Z" fill="#e8d1a0" stroke="#67462a" stroke-width="4"/><path d="m22 79 61-41 72 36-66 39Z" fill="#a74429" stroke="#5b2b20" stroke-width="5"/><path d="m34 78 49-32 57 29-53 32Z" fill="#d86a39"/><path d="M85 111v48M48 95v49M124 92v48" stroke="#76502d" stroke-width="5"/><path d="M72 126h28v27H72Z" fill="#244b59"/><path d="M13 137 5 115l18-11 20 17M147 132l22-20 7 18-18 17" fill="none" stroke="#5d371f" stroke-width="7"/><path d="M110 95h30v27h-30Z" fill="#246077"/><path d="M115 100h20v16h-20Z" fill="#e6d49e"/>
+<path d="M91 22v34" stroke="#53331e" stroke-width="4"/><path d="M94 23h31l-12 12H94Z" fill="#1e6d91"/>
+</symbol>
+<symbol id="fishstore" viewBox="0 0 180 180">
+<path d="M10 145 90 165 171 140 91 119Z" fill="#76502d" stroke="#422b1c" stroke-width="4"/><path d="M24 141V75l65-36 67 36v67l-66 25Z" fill="#e6d1a4" stroke="#67462a" stroke-width="4"/><path d="m17 78 72-43 78 39-69 42Z" fill="#a7472a" stroke="#5b2b20" stroke-width="5"/><path d="m34 74 55-32 59 30-55 33Z" fill="#d86b3a"/><path d="M43 99h96v13H43Z" fill="#24647b"/><path d="M48 112v30M135 111v31" stroke="#704322" stroke-width="5"/><path d="M60 119h24v22H60Z" fill="#9a6435"/><path d="M96 118h27v22H96Z" fill="#9a6435"/><path d="M69 88q15-15 30 0-15 17-30 0m30 0 9-8v16Z" fill="#2786a0" stroke="#15495b" stroke-width="2"/><circle cx="77" cy="86" r="2" fill="#fff"/><path d="M20 112q-12 8-3 23h20" fill="none" stroke="#a77b48" stroke-width="5"/>
+</symbol>
+<symbol id="lighthouse" viewBox="0 0 150 210">
+<path d="M75 12 98 39 91 62 109 181 41 181 59 62 52 39Z" fill="#eee1bd" stroke="#70543b" stroke-width="4"/><path d="M57 77h36l5 25H53Zm-8 49h51l5 25H45Z" fill="#287b91"/><path d="M45 181h61l18 17H27Z" fill="#80613d" stroke="#4b3725" stroke-width="4"/><path d="M52 37h47l-5-20H57Z" fill="#a64c2d" stroke="#543322" stroke-width="4"/><path d="M62 17V7h28v10" fill="#f5d37b" stroke="#68472a" stroke-width="4"/><path d="M74 6V-2" stroke="#4b3524" stroke-width="3"/><path d="M89 6h29l-10 10H89Z" fill="#1d7193"/><path d="M69 154h15v27H69Z" fill="#704329"/><path d="M75 21 22 5M91 21l42-16" stroke="#ffe9a3" stroke-width="5" opacity=".8"/>
+</symbol>
+<symbol id="boat" viewBox="0 0 180 115">
+<path d="M14 79 166 79 143 105 44 105Z" fill="#63391f" stroke="#2e2118" stroke-width="4"/><path d="M27 81 151 81" stroke="#e1a24d" stroke-width="5"/><path d="M87 12v68" stroke="#51331f" stroke-width="4"/><path d="M83 17 83 69 38 68Z" fill="#fff0cf" stroke="#aa8b5d" stroke-width="2"/><path d="M92 24 92 69 133 68Z" fill="#f8e3b9" stroke="#aa8b5d" stroke-width="2"/><path d="M91 13h28l-11 10H91Z" fill="#1d6c91"/><path d="M42 86h92" stroke="#e7bd71" stroke-width="3"/><circle cx="59" cy="94" r="4" fill="#d7aa60"/><circle cx="126" cy="94" r="4" fill="#d7aa60"/>
+</symbol>
+</defs></svg>
+<div class="app">
+<header><div class="brand"><div><strong>🐟 هامور شابك</strong><div class="player">ميناء اللاعب · المستوى <b id="playerLevel">1</b></div></div><div style="font-size:27px">⚓</div></div>
+<div class="resources"><div class="res">🪙 ذهب<b id="gold">1,200</b></div><div class="res">🐟 سمك<b id="fish">0</b></div><div class="res">🪵 خشب<b id="wood">650</b></div><div class="res">💎 جواهر<b id="gems">15</b></div></div></header>
+<div class="headline"><b>⚓ مينائي البحري</b><small>اضغط على أي مبنى لفتح خدماته</small></div>
+<section class="harbor" aria-label="مشهد الميناء">
+<div class="sun"></div><div class="waterline"></div><div class="island"></div><div class="scene-tip">🌊 خليج المرجان</div><div class="dock"></div>
+<div class="building b1" data-building="yard"><svg><use href="#shipyard"/></svg><span class="tag">متجر السفن · Lv.<i id="yardLv">1</i></span></div>
+<div class="building b2" data-building="store"><svg><use href="#fishstore"/></svg><span class="tag">مخزن السمك · Lv.<i id="storeLv">1</i></span></div>
+<div class="building b3" data-building="light"><svg><use href="#lighthouse"/></svg><span class="tag">المنارة · Lv.<i id="lightLv">1</i></span></div>
+<div class="ship boat1"><svg width="100%" height="100%"><use href="#boat"/></svg></div>
+<div class="ship boat2"><svg width="100%" height="100%"><use href="#boat"/></svg></div>
+<div class="ship boat3"><svg width="100%" height="100%"><use href="#boat"/></svg></div>
+</section>
+<section class="section"><div class="section-title"><span>🚢 أسطولي</span><small id="fleetCount">3 سفن في الميناء</small></div>
+<div class="shipyard">
+<div class="ship-card"><svg viewBox="0 0 180 115"><use href="#boat"/></svg><b>قارب الصياد</b><small>صيد قريب · سريع</small><button onclick="sendFishing(0)">إرسال للصيد</button></div>
+<div class="ship-card"><svg viewBox="0 0 180 115"><use href="#boat"/></svg><b>سفينة المرجان</b><small>صيد متوسط · سعة جيدة</small><button onclick="sendFishing(1)">إرسال للصيد</button></div>
+<div class="ship-card"><svg viewBox="0 0 180 115"><use href="#boat"/></svg><b>النوخذة</b><small>صيد بعيد · حمولة كبيرة</small><button onclick="sendFishing(2)">إرسال للصيد</button></div>
+</div></section>
+<div class="info" id="status">⚓ أسطولك جاهز. أرسل سفنك للصيد واجمع الأسماك ثم بعها مقابل الذهب.</div>
+<nav class="nav"><button onclick="openBuilding('yard')"><span>🚢</span>متجر السفن</button><button onclick="openBuilding('store')"><span>🐟</span>مخزن السمك</button><button onclick="openBuilding('light')"><span>🗼</span>المنارة</button><button onclick="sellFish()"><span>🪙</span>سوق البيع</button></nav>
+</div>
+<div class="modal" id="modal"><div class="dialog"><button class="close" onclick="closeModal()">×</button><h3 id="modalTitle"></h3><p id="modalText"></p><div id="modalStats"></div><button class="action" id="modalAction"></button></div></div>
+<div class="toast" id="toast"></div>
 <script>
-const buildings=[
- ['القلعة الرئيسية','مركز المملكة وفتح مستويات البناء',0],
- ['المسجد','يزيد رضا السكان ومكافآت المملكة',1],
- ['السوق','تبادل وشراء الموارد',2],
- ['الثكنة','تدريب جنود المشاة',3],
- ['الإسطبلات','تدريب وحدات الفرسان',4],
- ['المزرعة','إنتاج الطعام بمرور الوقت',5],
- ['مخزن الأخشاب','إنتاج وتخزين الأخشاب',6],
- ['مقلع الحجارة','إنتاج الحجارة',7],
- ['منجم الذهب','إنتاج الذهب',8],
- ['منجم الفضة','إنتاج الفضة',9],
- ['المخزن','زيادة سعة تخزين الموارد',10],
- ['صومعة الحبوب','حماية مخزون الطعام',11],
- ['الورشة','صناعة الأدوات ومواد البناء',12],
- ['مصنع الأسلحة','تجهيز الأسلحة والدروع',13],
- ['مكتبة الأبحاث','إجراء الأبحاث ورفع تقنيات المملكة',14],
- ['القصر الملكي','مركز القرارات الملكية',15],
- ['برج الحراسة','كشف الأخطار حول المملكة',16],
- ['السور الدفاعي','رفع دفاعات المملكة',17],
- ['الحديقة','تحسين ازدهار المملكة',18],
- ['الميناء','فتح التجارة البحرية',19],
- ['ثكنة الرماة','تدريب وحدات الرماة',20],
- ['الخيمة الطبية','علاج وإسعاف القوات',21],
- ['مزرعة القمح','إنتاج القمح والغذاء',22],
- ['منجم الحديد','استخراج الحديد للمملكة',23]
-];
-const STORAGE_KEY='andalus_kingdom_save_v1';
-const initialState={
- resources:{wood:1800,stone:1500,gold:1200,food:2200},
- levels:{0:1,1:1,2:1,3:1,5:1},
- built:[0,1,2,3,5],
- army:{infantry:0,cavalry:0,archers:0},
- tasks:{upgrade:false,train:false,gather:false},
- totals:{upgrades:0,trained:0,gathered:0},
- lastTick:Date.now()
-};
-let state=loadState(),selectedId=0;
-const resourceNames={wood:'الخشب',stone:'الحجر',gold:'الذهب',food:'الطعام'};
-const resourceIds=['wood','stone','gold','food'];
+const KEY='hamour_shabik_save_v1';
+const defaults={gold:1200,fish:0,wood:650,gems:15,levels:{yard:1,store:1,light:1},ships:[0,0,0],last:Date.now(),totalFish:0};
+let s;try{s={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};s.levels={...defaults.levels,...(s.levels||{})};s.ships=s.ships||[0,0,0]}catch(e){s=structuredClone(defaults)}
+let selected='';
 const $=id=>document.getElementById(id);
-function loadState(){
- try{
-  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
-  if(saved&&saved.resources&&saved.levels&&Array.isArray(saved.built)){
-   return {...initialState,...saved,resources:{...initialState.resources,...saved.resources},
-    levels:{...initialState.levels,...saved.levels},army:{...initialState.army,...saved.army},
-    tasks:{...initialState.tasks,...saved.tasks},totals:{...initialState.totals,...saved.totals}};
-  }
- }catch(e){}
- return structuredClone(initialState);
-}
-function saveState(){state.lastTick=Date.now();localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}
-function number(v){return Math.floor(v).toLocaleString('en-US')}
-function level(id){return Number(state.levels[id]||0)}
-function cap(){return 10000+level(10)*5000}
-function rates(){
- return {
-  wood:level(6)*45,
-  stone:level(7)*30,
-  gold:level(8)*18,
-  food:level(5)*35
- };
-}
-function applyProduction(seconds){
- const r=rates();
- resourceIds.forEach(k=>{
-  const gain=r[k]*seconds/60;
-  state.resources[k]=Math.min(cap(),state.resources[k]+gain);
-  state.totals.gathered+=gain;
- });
-}
-function syncClock(){
- const now=Date.now(),elapsed=Math.max(0,Math.min(8*60*60,(now-(state.lastTick||now))/1000));
- if(elapsed>0)applyProduction(elapsed);
- state.lastTick=now;
-}
-function render(){
- resourceIds.forEach(k=>$(k).textContent=number(state.resources[k]));
- $('kingdomLevel').textContent=level(0);
- const power=number(Object.values(state.levels).reduce((a,v)=>a+v*120,0)+state.army.infantry*2+state.army.cavalry*5+state.army.archers*3);if($('kingdomPowerHud'))$('kingdomPowerHud').textContent=power;if($('kingdomPowerSummary'))$('kingdomPowerSummary').textContent=power;
- const r=rates();
- $('productionSummary').textContent='خشب +'+r.wood+'/د · حجر +'+r.stone+'/د · ذهب +'+r.gold+'/د · طعام +'+r.food+'/د';
- $('infantryCount').textContent=number(state.army.infantry);
- $('cavalryCount').textContent=number(state.army.cavalry);
- $('archerCount').textContent=number(state.army.archers);
- renderMap();
- renderCards();renderTasks();
-}
-const mapAssets=[
- {id:0,file:'palace.png',label:'القصر',x:50,y:25,min:1},
- {id:1,file:'mosque.png',label:'المسجد',x:73,y:43,min:1},
- {id:14,file:'library.png',label:'مكتبة الأبحاث',x:27,y:43,min:2},
- {id:4,file:'cavalry_barracks.png',label:'ثكنة الفرسان',x:72,y:65,min:2},
- {id:20,file:'archer_barracks.png',label:'ثكنة الرماة',x:29,y:65,min:2},
- {id:3,file:'infantry_barracks.png',label:'ثكنة المشاة',x:50,y:78,min:1},
- {id:2,file:'market.png',label:'السوق',x:50,y:52,min:1},
- {id:21,file:'medical_tent.png',label:'الخيمة الطبية',x:50,y:94,min:2,out:true},
- {id:5,file:'food_farm.png',label:'مزرعة الطعام',x:16,y:86,min:1,out:true},
- {id:22,file:'wheat_farm.png',label:'مزرعة القمح',x:84,y:86,min:2,out:true},
- {id:6,file:null,icon:'🌲',label:'معسكر الأخشاب',x:15,y:18,min:1,out:true},
- {id:23,file:'iron_mine.png',label:'منجم الحديد',x:85,y:18,min:3,out:true}
-];
-function renderMap(){
- const host=$('mapObjects');if(!host)return;host.replaceChildren();
- mapAssets.forEach(item=>{
-  const built=state.built.includes(item.id),locked=level(0)<item.min;
-  const button=document.createElement('button');button.type='button';
-  button.className='map-building'+(built?' built':'')+(locked&&!built?' locked':'')+(item.out?' outside':'');
-  button.style.left=item.x+'%';button.style.top=item.y+'%';
-  button.setAttribute('aria-label',item.label+(locked?'، مقفل حتى مستوى '+item.min:''));
-  if(built&&item.file){
-   const img=document.createElement('img');img.src='assets/'+item.file;img.alt=item.label;img.draggable=false;button.appendChild(img);
-  }else if(built){
-   const marker=document.createElement('span');marker.className='plot-marker';marker.textContent=item.icon||'🏗️';button.appendChild(marker);
-  }else{
-   const marker=document.createElement('span');marker.className='plot-marker';marker.textContent=locked?'🔒':'+';button.appendChild(marker);
-  }
-  const label=document.createElement('span');label.className='map-building-label';
-  label.textContent=item.label+(built?' · Lv.'+level(item.id):locked?' · يفتح Lv.'+item.min:' · بناء');
-  button.appendChild(label);
-  button.addEventListener('click',()=>{
-   if(locked&&!built){toast('يفتح '+item.label+' عند وصول القلعة للمستوى '+item.min);return}
-   openBuilding(item.id);
-  });
-  host.appendChild(button);
- });
-}
-function renderCards(){
- const cards=$('buildingCards');cards.innerHTML='';
- buildings.forEach((b,id)=>{
-  const isBuilt=state.built.includes(id),lv=level(id);
-  const el=document.createElement('article');el.className='card';
-  const thumb=document.createElement('div');thumb.className='thumb';
-  const asset=mapAssets.find(item=>item.id===id);if(asset){thumb.style.backgroundImage='url(assets/'+asset.file+')';thumb.style.backgroundSize='contain';thumb.style.backgroundRepeat='no-repeat';thumb.style.backgroundPosition='center';thumb.style.backgroundColor='#b9aa88';}
-  const title=document.createElement('strong');title.textContent=b[0];
-  const desc=document.createElement('small');desc.textContent=isBuilt?'المستوى '+lv+' · '+b[1]:'غير مبني · '+b[1];
-  const btn=document.createElement('button');btn.textContent=isBuilt?'التفاصيل':'إنشاء المبنى';
-  btn.addEventListener('click',()=>openBuilding(id));
-  el.append(thumb,title,desc,btn);cards.appendChild(el);
- });
-}
-function costs(id,construct=false){
- const lv=construct?0:level(id);
- return {wood:Math.ceil(120*(lv+1)*(id===0?1.8:1)),
- stone:Math.ceil(90*(lv+1)*(id===0?1.8:1)),
- gold:Math.ceil(65*(lv+1)),
- food:Math.ceil(45*(lv+1))};
-}
-function canAfford(cost){return resourceIds.every(k=>state.resources[k]>=cost[k])}
-function spend(cost){resourceIds.forEach(k=>state.resources[k]-=cost[k])}
-function costText(cost){return '🪵 '+number(cost.wood)+' · 🪨 '+number(cost.stone)+' · 🪙 '+number(cost.gold)+' · 🌾 '+number(cost.food)}
-function openBuilding(id){
- selectedId=id;
- const b=buildings[id],isBuilt=state.built.includes(id),lv=level(id);
- $('modalTitle').textContent=b[0];
- $('modalDesc').textContent=b[1]+(isBuilt?' · مبنى قائم في مملكتك.':' · يمكنك إنشاء هذا المبنى لتوسيع مملكتك.');
- $('modalLevel').textContent=isBuilt?'المستوى '+lv:'لم يتم الإنشاء بعد';
- $('modalPower').textContent=isBuilt?'القوة +'+(lv*120):'يفتح إنتاجًا وخدمات جديدة';
- const btn=document.querySelector('#modal .action');
- btn.textContent=isBuilt?'ترقية المبنى':'إنشاء المبنى';
- const cost=costs(id,!isBuilt);
- $('modalDesc').textContent+='\nالتكلفة: '+costText(cost);
- $('modal').classList.add('show');
-}
-function upgrade(){
- const id=selectedId,b=buildings[id],isBuilt=state.built.includes(id);
- const mapItem=mapAssets.find(item=>item.id===id);if(mapItem&&level(0)<mapItem.min){toast('يتطلب مستوى القلعة '+mapItem.min+' لفتح '+mapItem.label);return}
- const cost=costs(id,!isBuilt);
- if(!canAfford(cost)){toast('الموارد غير كافية. تحتاج: '+costText(cost));return}
- if(isBuilt&&level(id)>=level(0)&&id!==0){toast('طوّر القلعة الرئيسية أولًا لفتح هذا المستوى');return}
- spend(cost);
- if(!isBuilt){state.built.push(id);state.levels[id]=1;toast('تم إنشاء '+b[0]);}
- else{state.levels[id]=level(id)+1;state.totals.upgrades++;toast('تمت ترقية '+b[0]+' إلى المستوى '+level(id));}
- saveState();render();openBuilding(id);
-}
+function save(){localStorage.setItem(KEY,JSON.stringify(s))}
+function fmt(n){return Math.floor(n).toLocaleString('en-US')}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
+function render(){['gold','fish','wood','gems'].forEach(k=>$(k).textContent=fmt(s[k]));$('playerLevel').textContent=Math.max(1,Math.floor((s.totalFish||0)/500)+1);['yard','store','light'].forEach(k=>$(k+'Lv').textContent=s.levels[k]);$('fleetCount').textContent=s.ships.length+' سفن في الميناء';save()}
+const data={
+ yard:{title:'متجر السفن',desc:'اشترِ سفنًا جديدة وطور أسطولك البحري. السفن الأقوى تعود بصيد أكثر.',cost:450,wood:180,action:'شراء سفينة صيد جديدة'},
+ store:{title:'مخزن السمك',desc:'يحفظ محصولك البحري. كل ترقية تزيد سعة التخزين وقيمة البيع.',cost:300,wood:120,action:'ترقية مخزن السمك'},
+ light:{title:'المنارة',desc:'منارتك ترشد السفن في الليل وتحمي الميناء. كل مستوى يفتح مناطق صيد أبعد.',cost:380,wood:140,action:'ترقية المنارة'}
+};
+function openBuilding(id){selected=id;const b=data[id];$('modalTitle').textContent=b.title;$('modalText').textContent=b.desc;$('modalStats').textContent='المستوى الحالي: '+s.levels[id]+' · التكلفة: '+b.cost+' ذهب و '+b.wood+' خشب';$('modalAction').textContent=b.action;$('modalAction').onclick=buildingAction;$('modal').classList.add('show')}
+function buildingAction(){const b=data[selected];if(s.gold<b.cost||s.wood<b.wood){toast('الموارد غير كافية');return}if(selected==='yard'&&s.ships.length>=8){toast('وصلت إلى الحد الأقصى للسفن');return}s.gold-=b.cost;s.wood-=b.wood;if(selected==='yard'){s.ships.push(0);toast('انضمت سفينة جديدة إلى أسطولك!')}else{s.levels[selected]++;toast('تم تطوير '+b.title+' إلى المستوى '+s.levels[selected])}closeModal();render()}
 function closeModal(){$('modal').classList.remove('show')}
-function toast(msg){
- const t=$('toast');t.textContent=msg;t.classList.add('show');
- clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2600);
-}
-function showTab(tab){
- document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));
- const panel=$(tab+'Panel');if(panel)panel.classList.add('show');
- document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));
-}
-document.querySelectorAll('[data-tab]').forEach(x=>x.addEventListener('click',()=>showTab(x.dataset.tab)));
-function trade(type){
- const prices={wood:100,stone:120,food:80},cost=prices[type];
- if(state.resources.gold<cost){toast('الذهب غير كافٍ');return}
- state.resources.gold-=cost;state.resources[type]+=500;
- if(state.resources[type]>cap()){state.resources[type]=cap();toast('وصل المخزون إلى سعته القصوى');}
- else toast('تم شراء 500 من '+resourceNames[type]+' مقابل '+cost+' ذهب');
- saveState();render();
-}
-function train(){
- if(!state.built.includes(3)){toast('أنشئ الثكنة أولًا');return}
- const cost={wood:100,stone:0,gold:150,food:400};
- if(!canAfford(cost)){toast('الموارد غير كافية لتدريب 100 جندي');return}
- spend(cost);state.army.infantry+=100;state.totals.trained+=100;
- saveState();render();toast('اكتمل تدريب 100 جندي مشاة');
-}
-$('trainButton').addEventListener('click',train);
-function renderTasks(){
- const p=$('tasksPanel');
- p.innerHTML='<div class="section-title"><span>المهام اليومية</span><small>مكافآت المملكة</small></div>'+
- taskRow('upgrade','طوّر مبنى واحدًا','300 ذهب',state.totals.upgrades>=1,()=>{state.resources.gold+=300;state.tasks.upgrade=true;})+
- taskRow('train','درّب 100 جندي','500 طعام',state.totals.trained>=100,()=>{state.resources.food+=500;state.tasks.train=true;})+
- taskRow('gather','اجمع 1,000 مورد','200 خشب',state.totals.gathered>=1000,()=>{state.resources.wood+=200;state.tasks.gather=true;});
- p.querySelectorAll('[data-claim]').forEach(btn=>btn.addEventListener('click',()=>{
-  const key=btn.dataset.claim;
-  if(state.tasks[key])return;
-  const eligible=key==='upgrade'?state.totals.upgrades>=1:key==='train'?state.totals.trained>=100:state.totals.gathered>=1000;
-  if(!eligible){toast('أكمل شرط المهمة أولًا');return}
-  const rewards={upgrade:['gold',300],train:['food',500],gather:['wood',200]};
-  const [res,amount]=rewards[key];state.resources[res]+=amount;state.tasks[key]=true;saveState();render();toast('استلمت مكافأة المهمة');
- }));
-}
-function taskRow(key,label,reward,eligible){
- const done=state.tasks[key];
- return '<div class="card" style="margin:8px 0"><strong>'+label+'</strong><small>المكافأة: '+reward+' · '+(done?'مكتملة':eligible?'جاهزة للاستلام':'لم تكتمل بعد')+'</small><button data-claim="'+key+'" '+(done||!eligible?'disabled':'')+'>'+(done?'تم الاستلام':eligible?'استلام المكافأة':'أكمل المهمة')+'</button></div>';
-}
-function tick(){applyProduction(10);state.lastTick=Date.now();saveState();render()}
-syncClock();render();saveState();setInterval(tick,10000);
+function sendFishing(i){if(s.ships[i]===undefined){toast('هذه السفينة غير متاحة');return}if(s.ships[i]>Date.now()){toast('السفينة في رحلة صيد بالفعل');return}const duration=[18,28,40][i]||35;const haul=[45,85,140][i]||90;s.ships[i]=Date.now()+duration*1000;s['pending'+i]=haul;render();$('status').textContent='🚢 سفينة '+(i+1)+' خرجت للصيد وستعود بعد '+duration+' ثانية.';toast('انطلقت السفينة إلى منطقة الصيد');setTimeout(()=>{if(s.ships[i]&&s.ships[i]<=Date.now()){s.fish+=s['pending'+i]||haul;s.totalFish+=s['pending'+i]||haul;s.ships[i]=0;delete s['pending'+i];render();$('status').textContent='🐟 عادت سفينتك بصيد جديد! أصبح لديك '+fmt(s.fish)+' سمكة.';toast('عادت السفينة ومعها '+haul+' سمكة')}} ,duration*1000)}
+function sellFish(){if(s.fish<1){toast('مخزن السمك فارغ، أرسل سفنك للصيد أولًا');return}const amount=s.fish;const price=amount*3;s.fish=0;s.gold+=price;render();$('status').textContent='💰 بعت '+fmt(amount)+' سمكة مقابل '+fmt(price)+' ذهب.';toast('تم البيع بنجاح! +'+fmt(price)+' ذهب')}
+document.querySelectorAll('[data-building]').forEach(el=>el.addEventListener('click',()=>openBuilding(el.dataset.building)));
+render();
 </script>
-<script>
-(()=>{
- const viewport=document.getElementById('mapViewport'),camera=document.getElementById('mapCamera');
- if(!viewport||!camera)return;
- let scale=1,tx=0,ty=0,start=null,pointers=new Map(),pinchStart=null;
- const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
- function apply(){camera.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')'}
- function point(e){const r=viewport.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
- function midpoint(a,b){return {x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
- function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
- viewport.addEventListener('pointerdown',e=>{
-  if(e.target.closest('.map-building'))return;
-  if(e.pointerType==='mouse'&&e.button!==0)return;
-  viewport.setPointerCapture(e.pointerId);const p=point(e);pointers.set(e.pointerId,p);
-  if(pointers.size===1)start={p,tx,ty};
-  if(pointers.size===2){const a=[...pointers.values()];pinchStart={distance:dist(a[0],a[1]),scale,mid:midpoint(a[0],a[1]),tx,ty}}
- });
- viewport.addEventListener('pointermove',e=>{
-  if(!pointers.has(e.pointerId))return;
-  const p=point(e);pointers.set(e.pointerId,p);
-  if(pointers.size===1&&start){tx=start.tx+(p.x-start.p.x);ty=start.ty+(p.y-start.p.y);apply()}
-  if(pointers.size===2&&pinchStart){
-   const a=[...pointers.values()],mid=midpoint(a[0],a[1]),next=clamp(pinchStart.scale*dist(a[0],a[1])/Math.max(1,pinchStart.distance),.85,2.8);
-   const ratio=next/pinchStart.scale;tx=mid.x-(pinchStart.mid.x-pinchStart.tx)*ratio;ty=mid.y-(pinchStart.mid.y-pinchStart.ty)*ratio;scale=next;apply()
-  }
- });
- function release(e){pointers.delete(e.pointerId);if(pointers.size<2)pinchStart=null;if(pointers.size===1){const [id,p]=[...pointers.entries()][0];start={p,tx,ty}}else start=null}
- viewport.addEventListener('pointerup',release);viewport.addEventListener('pointercancel',release);viewport.addEventListener('lostpointercapture',release);
- viewport.addEventListener('wheel',e=>{e.preventDefault();const p=point(e),old=scale;scale=clamp(scale*(e.deltaY<0?1.12:.89),.85,2.8);const k=scale/old;tx=p.x-(p.x-tx)*k;ty=p.y-(p.y-ty)*k;apply()},{passive:false});
- viewport.addEventListener('dblclick',e=>{const p=point(e),old=scale;scale=scale<1.4?1.7:1;const k=scale/old;tx=p.x-(p.x-tx)*k;ty=p.y-(p.y-ty)*k;apply()});
-})();
-</script>
-
 </body></html>
