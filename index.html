@@ -25,17 +25,64 @@
 .bottomnav{z-index:15}
 .thumb{mix-blend-mode:multiply;filter:drop-shadow(0 4px 3px #0007)}
 @media(max-width:380px){.kingdom{height:490px}.sprite{width:108px!important;height:104px!important}.sprite .maplabel{font-size:9px}}
-</style></head><body><main class="app">
-<header class="top"><div><div class="brand">⚜ الأندلس</div><div class="level">مملكة السلاطين · المستوى <b id="kingdomLevel">1</b></div></div><div style="text-align:left;font-size:11px;color:#e9d39a">الملك<br><b style="font-size:14px">عبدالرحمن</b></div></header>
-<section class="resources"><div class="res">🪵 خشب<b id="wood">12,500</b></div><div class="res">🪨 حجر<b id="stone">8,200</b></div><div class="res">🪙 ذهب<b id="gold">5,600</b></div><div class="res">🌾 طعام<b id="food">9,300</b></div></section>
-<div class="section-title"><span>مملكتك</span><small>اضغط على أي مبنى لعرض التفاصيل</small></div><section class="kingdom" aria-label="خريطة المملكة"><div class="city-ground"></div><div class="city-wall"></div><div class="city-road one"></div><div class="city-road two"></div><div class="city-road three"></div><div class="waterway"></div><div class="plaza"></div><div class="garden g1"></div><div class="garden g2"></div><div class="garden g3"></div><div class="city-caption">مدينة قرطبة · عاصمة الأندلس</div><div class="city-compass">✥</div><div id="cityMap"></div></section>
 
-<section id="homePanel" class="panel show"><div class="section-title"><span>أوامر المملكة</span><small>إدارة سريعة</small></div><div class="mini"><button data-tab="build">🏗️ البناء</button><button data-tab="army">⚔️ الجيش</button><button data-tab="market">🛒 السوق</button></div><div class="stats"><span>قوة المملكة: <b id="kingdomPower">600</b></span><span>الإنتاج: <b id="productionSummary">طعام +35/د</b></span></div></section>
+/* Full mobile strategy-game HUD and menu treatment */
+body{background:#130d0b url('') center/cover fixed}
+.app{padding:0 0 122px;background:linear-gradient(180deg,#271710,#171b17 180px,#111b18 100%);overflow:visible;min-height:100vh}
+.game-hud{padding:8px 12px 7px;background:linear-gradient(180deg,#5b2c19,#2d1712 65%,#451f16);border-bottom:3px solid #9d6937;box-shadow:0 3px 10px #0009}
+.hud-top,.hud-power{display:flex;align-items:center;justify-content:space-between}
+.player-badge{display:flex;align-items:center;gap:8px;font-size:13px}.player-badge .avatar{width:43px;height:43px;display:grid;place-items:center;border:2px solid #d7ae60;border-radius:8px;background:linear-gradient(145deg,#7e3827,#301713);font-size:24px}.player-badge small{display:block;color:#f1d5a0;font-size:10px;margin-top:3px}
+.hud-rank{font-size:28px;color:#f5cf6f;text-shadow:0 2px 4px #000}
+.hud-power{margin:7px -12px -7px;padding:7px 12px;background:linear-gradient(90deg,#62251a,#a03a24,#612016);border-top:1px solid #bd8550;color:#f6d9a0;font-size:11px}
+.hud-power b{font-size:14px;color:#fff1c8}
+.resources{gap:0;margin:0;padding:5px 7px;background:linear-gradient(180deg,#62251a,#3a1b16);border-bottom:1px solid #a77b4a}
+.res{position:relative;border:0;border-inline-start:1px solid #9c6440;border-radius:0;background:transparent;padding:5px 1px;color:#f4dfb6;font-size:10px}
+.res b{font-size:13px;color:#ffe2a1;margin:2px 0}.res small{position:absolute;top:4px;right:5px;color:#9ee28b;font-size:9px}
+.city-heading{display:flex;justify-content:space-between;align-items:center;padding:9px 13px 7px;color:#f4d99d;font-size:13px}.city-heading small{font-size:10px;color:#d1c4a7}
+.kingdom{height:calc(100vw * 1.43);max-height:720px;min-height:540px;border-radius:0;border-inline:0;border-top:2px solid #b58b4e;border-bottom:2px solid #9c7440;box-shadow:inset 0 0 50px #2c1b12aa;overflow:hidden;background:#c5b28b}
+.kingdom:before{inset:-25%;transform:perspective(700px) rotateX(52deg) rotateZ(-9deg) scale(1.45);background-color:#bcae8d;background-image:linear-gradient(45deg,#8f8063 1px,transparent 1px),linear-gradient(-45deg,#8f8063 1px,transparent 1px),linear-gradient(45deg,transparent 47%,#e0d0ad 48%,#e0d0ad 52%,transparent 53%),linear-gradient(-45deg,transparent 47%,#e0d0ad 48%,#e0d0ad 52%,transparent 53%);background-size:38px 38px;opacity:1}
+.city-ground{background:radial-gradient(ellipse at 50% 50%,#e6d7b6aa,transparent 56%),linear-gradient(160deg,#314b2c55,#6d704344)}
+.city-caption{top:10px;right:50%;transform:translateX(50%);font-size:11px;background:#42271eeF;border-color:#d2a85d}
+.city-compass{display:none}
+.plaza{width:160px;height:120px;top:43%;left:calc(50% - 80px);background:repeating-conic-gradient(#e0d1ae 0 25%,#b9a77e 0 50%) 50%/24px 24px;border:6px double #80683f}
+.sprite{width:130px!important;height:125px!important;filter:drop-shadow(0 8px 7px #30241a99);mix-blend-mode:multiply}
+.sprite .maplabel{bottom:-6px;font-size:10px;padding:4px 8px;background:linear-gradient(#4c2a1d,#211710);border-color:#d6ae69}
+.city-side{position:absolute;top:19%;display:flex;flex-direction:column;gap:12px;z-index:8}
+.city-side.left{left:8px}.city-side.right{right:8px}
+.city-side button{width:47px;height:48px;border:1px solid #d6a75c;border-radius:12px;background:linear-gradient(145deg,#773c24,#321912);box-shadow:0 3px 8px #0009;color:#ffe3a6;font-size:21px}
+.city-side small{display:block;font-size:8px;color:#f4d7a0}
+.city-quest{position:absolute;bottom:7px;left:8px;right:8px;z-index:9;padding:9px 12px;border:1px solid #b98a4c;border-radius:8px;background:linear-gradient(90deg,#4b261b,#271710ee);color:#f7e3b8;font-size:11px;box-shadow:0 3px 9px #0008}
+.city-quest b{float:left;font-size:18px}
+#homePanel{margin:0;padding:5px 12px;border:0;border-radius:0;background:#251710;color:#f4d9a5}
+#homePanel .city-summary{display:flex;justify-content:space-between;font-size:10px}
+#homePanel .city-summary b{color:#fff0bf}
+.panel:not(#homePanel){position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:122px;width:min(100% - 18px,460px);max-height:54vh;overflow:auto;margin:0;padding:14px;background:linear-gradient(160deg,#3c251b,#17241f);border:2px solid #bd9255;border-radius:15px;box-shadow:0 0 0 100vmax #0009,0 10px 30px #000}
+.panel:not(#homePanel):not(.show){display:none}
+.panel .section-title{color:#f3d69c}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:linear-gradient(145deg,#3c4030,#202a23);border-color:#98764a}
+.thumb{height:100px;background-color:#b9aa88;background-blend-mode:multiply}
+.card button,.action{background:linear-gradient(180deg,#a46a35,#63391f);border-color:#e1bd78;color:#fff3d5}
+.mini button{background:linear-gradient(145deg,#56321f,#222c24);border-color:#ad844d}
+.chat-strip{position:fixed;bottom:74px;left:50%;transform:translateX(-50%);width:min(100%,480px);padding:7px 10px;background:linear-gradient(90deg,#4a2118,#9b3724,#4a2118);border-top:1px solid #bd8752;border-bottom:1px solid #9a6138;color:#f4dfbd;font-size:10px;white-space:nowrap;overflow:hidden;z-index:16}
+.bottomnav{bottom:0;padding:7px 8px calc(7px + env(safe-area-inset-bottom));gap:4px;background:linear-gradient(180deg,#4b251a,#20130f);border-top:2px solid #b27d47}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;border-radius:9px;border:1px solid #92663e;background:linear-gradient(145deg,#533323,#271b16);color:#f3d9a7;font-size:20px;padding:4px 2px}
+.tab small{font-size:10px;color:#f4e5c5}
+.tab.active{background:linear-gradient(145deg,#9b713e,#57391f);border:2px solid #e3c078;box-shadow:inset 0 0 12px #f3d38b44}
+.modal{z-index:30}
+.toast{z-index:40}
+@media(min-width:481px){.kingdom{height:680px}.sprite{width:145px!important;height:138px!important}}
+</style></head><body><main class="app">
+<header class="game-hud"><div class="hud-top"><div class="player-badge"><span class="avatar">👑</span><span><b>عبدالرحمن</b><small>المستوى 14 · VIP 3</small></span></div><div class="hud-rank">🏆</div></div><div class="hud-power"><span>⚔️ قوة المملكة <b id="kingdomPowerHud">600</b></span><span>⚜ الأندلس · Lv.<b id="kingdomLevel">1</b></span></div></header>
+<section class="resources"><div class="res">🪵 خشب<b id="wood">1,800</b><small>+</small></div><div class="res">🪨 حجر<b id="stone">1,500</b><small>+</small></div><div class="res">🪙 ذهب<b id="gold">1,200</b><small>+</small></div><div class="res">🌾 طعام<b id="food">2,200</b><small>+</small></div></section>
+<div class="city-heading"><b>🏰 عاصمة الأندلس</b><small>اضغط على المبنى لإدارته</small></div><section class="kingdom" aria-label="خريطة المملكة"><div class="city-ground"></div><div class="city-wall"></div><div class="city-road one"></div><div class="city-road two"></div><div class="city-road three"></div><div class="waterway"></div><div class="plaza"></div><div class="garden g1"></div><div class="garden g2"></div><div class="garden g3"></div><div class="city-caption">مدينة قرطبة · عاصمة الأندلس</div><div class="city-compass">✥</div><div id="cityMap"></div><div class="city-side left"><button data-tab="tasks">🎁<small>الأحداث</small></button><button data-tab="market">🛒<small>التجارة</small></button><button data-tab="build">🏗️<small>البناء</small></button></div><div class="city-side right"><button data-tab="army">⚔️<small>الجيش</small></button><button data-tab="tasks">❔<small>المساعدة</small></button></div><div class="city-quest">📜 المهمة الحالية: طوّر مبنى واحدًا <b>›</b></div></section>
+
+<section id="homePanel" class="panel show"><div class="city-summary"><span>الإنتاج: <b id="productionSummary">طعام +35/د</b></span><span>قوة المملكة: <b id="kingdomPowerSummary">600</b></span></div></section>
 <section id="buildPanel" class="panel"><div class="section-title"><span>قائمة البناء</span><small>20 مبنى متاحًا</small></div><div class="cards" id="buildingCards"></div></section>
 <section id="armyPanel" class="panel"><div class="section-title"><span>الجيش</span><small>إدارة القوات</small></div><div class="mini"><button>🛡️ المشاة<br><b id="infantryCount">0</b></button><button>🐎 الفرسان<br><b id="cavalryCount">0</b></button><button>🏹 الرماة<br><b id="archerCount">0</b></button></div><button class="action" id="trainButton">تدريب 100 جندي</button></section>
 <section id="marketPanel" class="panel"><div class="section-title"><span>السوق</span><small>التبادل التجاري</small></div><div class="mini"><button onclick="trade('wood')">شراء الخشب<br>100 ذهب</button><button onclick="trade('stone')">شراء الحجر<br>120 ذهب</button><button onclick="trade('food')">شراء الطعام<br>80 ذهب</button></div></section>
 <section id="tasksPanel" class="panel"><div class="section-title"><span>المهام اليومية</span><small>تقدم المملكة</small></div><p style="font-size:12px;color:#d6dfd2">• طوّر مبنى واحدًا — المكافأة 300 ذهب</p><p style="font-size:12px;color:#d6dfd2">• درّب 100 جندي — المكافأة 500 طعام</p><p style="font-size:12px;color:#d6dfd2">• اجمع الموارد — المكافأة 200 خشب</p><button class="action" onclick="toast('تم تحديث قائمة المهام')">تحديث المهام</button></section></main>
-<nav class="bottomnav"><button class="tab active" data-tab="home">🏰<br>المملكة</button><button class="tab" data-tab="build">🏗️<br>البناء</button><button class="tab" data-tab="army">⚔️<br>الجيش</button><button class="tab" data-tab="market">🛒<br>السوق</button><button class="tab" data-tab="tasks">📜<br>المهام</button></nav>
+<div class="chat-strip">📣 أخبار المملكة: أهلاً بك في عاصمة الأندلس</div><nav class="bottomnav"><button class="tab active" data-tab="home"><span>🏰</span><small>المملكة</small></button><button class="tab" data-tab="build"><span>🏗️</span><small>البناء</small></button><button class="tab" data-tab="army"><span>⚔️</span><small>الجيش</small></button><button class="tab" data-tab="market"><span>🛒</span><small>السوق</small></button><button class="tab" data-tab="tasks"><span>📜</span><small>المهام</small></button></nav>
 <div class="modal" id="modal"><div class="dialog"><button class="close" onclick="closeModal()">×</button><h3 id="modalTitle">المبنى</h3><p id="modalDesc"></p><div class="stats"><span id="modalLevel">المستوى 1</span><span id="modalPower">القوة +120</span></div><button class="action" onclick="upgrade()">ترقية المبنى</button></div></div><div class="toast" id="toast"></div>
 
 <script>
@@ -114,7 +161,7 @@ function syncClock(){
 function render(){
  resourceIds.forEach(k=>$(k).textContent=number(state.resources[k]));
  $('kingdomLevel').textContent=level(0);
- $('kingdomPower').textContent=number(Object.values(state.levels).reduce((a,v)=>a+v*120,0)+state.army.infantry*2+state.army.cavalry*5+state.army.archers*3);
+ const power=number(Object.values(state.levels).reduce((a,v)=>a+v*120,0)+state.army.infantry*2+state.army.cavalry*5+state.army.archers*3);if($('kingdomPowerHud'))$('kingdomPowerHud').textContent=power;if($('kingdomPowerSummary'))$('kingdomPowerSummary').textContent=power;
  const r=rates();
  $('productionSummary').textContent='خشب +'+r.wood+'/د · حجر +'+r.stone+'/د · ذهب +'+r.gold+'/د · طعام +'+r.food+'/د';
  $('infantryCount').textContent=number(state.army.infantry);
