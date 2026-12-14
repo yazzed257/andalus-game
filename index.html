@@ -52,7 +52,7 @@
 <nav id="mobileNav" aria-label="قائمة المملكة"><button data-tab="build"><strong>🏗️</strong>البناء</button><button data-tab="army"><strong>⚔️</strong>الجيش</button><button data-tab="quests"><strong>📜</strong>المهام</button><button data-tab="market"><strong>🏪</strong>السوق</button><button data-tab="kingdom"><strong>👑</strong>المملكة</button></nav><section id="mobilePanel"></section>
 <script>
 (()=>{'use strict';
-const c=document.getElementById('world'),ctx=c.getContext('2d');let W=0,H=0,dpr=1,scale=1,offsetX=0,offsetY=30,selected=null,gold=1200,food=850,wood=700,people=120,drag=null,pinch=null;
+const c=document.getElementById('world'),ctx=c.getContext('2d');const mapImage=new Image();mapImage.src='assets/andalus-map.jpg';mapImage.onload=()=>draw();let W=0,H=0,dpr=1,scale=1,offsetX=0,offsetY=30,selected=null,gold=1200,food=850,wood=700,people=120,drag=null,pinch=null;
 const names={castle:'قلعة السلطان',barracks:'ثكنة الجنود',market:'السوق العربي',farm:'مزرعة النخيل',mosque:'الجامع الكبير',tower:'برج الحراسة'};
 const costs={castle:500,barracks:250,market:180,farm:120,mosque:300,tower:160};
 let buildings=[{kind:'castle',x:0,y:0},{kind:'mosque',x:-7,y:1},{kind:'market',x:7,y:-2},{kind:'barracks',x:-7,y:-7},{kind:'farm',x:8,y:7},{kind:'tower',x:-12,y:7},{kind:'tower',x:12,y:-8}];
@@ -82,12 +82,17 @@ if(b.kind==='market'){polygon([{x:p.x-37*s,y:p.y},{x:p.x+32*s,y:p.y-13*s},{x:p.x
 if(b.kind==='barracks'){polygon([{x:p.x-32*s,y:p.y},{x:p.x+32*s,y:p.y-12*s},{x:p.x+32*s,y:p.y+12*s},{x:p.x-32*s,y:p.y+24*s}],'#a88c62','#684e34');polygon([{x:p.x-32*s,y:p.y},{x:p.x,y:p.y-22*s},{x:p.x+32*s,y:p.y-12*s},{x:p.x,y:p.y+10*s}],'#c6a878','#684e34');polygon([{x:p.x-19*s,y:p.y-10*s},{x:p.x,y:p.y-25*s},{x:p.x+19*s,y:p.y-18*s},{x:p.x,y:p.y-3*s}],'#8d4d35')}
 if(b.kind==='farm'){for(let i=0;i<3;i++){const xx=p.x+(i-1)*22*s;line(xx,p.y+5*s,xx-3*s,p.y-22*s,'#6b4a2c',3*s);for(let j=0;j<5;j++){const a=j*1.25;line(xx-3*s,p.y-18*s,xx+Math.cos(a)*18*s,p.y-24*s+Math.sin(a)*8*s,'#326d3d',3*s)}}ellipse(p.x,p.y+9*s,37*s,12*s,'#8a9b50')}
 }
-function draw(){if(!W)return;ctx.clearRect(0,0,W,H);const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#a8c18a');sky.addColorStop(1,'#718f5b');rect(0,0,W,H,sky);
-for(let y=-24;y<25;y++)for(let x=-30;x<31;x++){let col=((x+y)%2===0)?'#91aa70':'#879f68';tile(x,y,col)}
-// winding sandy roads
-for(let i=-18;i<19;i++){let a=iso(i,-1),b=iso(i+1,-1);line(a.x,a.y,b.x,b.y,'#cbb48788',7*scale)}
-// scattered trees and rocks
-for(let i=0;i<42;i++){let x=((i*37)%43)-21,y=((i*19)%39)-19;if(Math.abs(x)<10&&Math.abs(y)<8)continue;let p=iso(x,y);ellipse(p.x,p.y,7*scale,3*scale,'#405a3588');rect(p.x-1.5*scale,p.y-13*scale,3*scale,14*scale,'#745033');ellipse(p.x,p.y-15*scale,9*scale,7*scale,'#416c3d')}
+function draw(){if(!W)return;ctx.clearRect(0,0,W,H);
+if(mapImage.complete&&mapImage.naturalWidth){
+ const iw=mapImage.naturalWidth,ih=mapImage.naturalHeight;
+ const cover=Math.max(W/iw,H/ih),dw=iw*cover,dh=ih*cover;
+ ctx.drawImage(mapImage,(W-dw)/2,(H-dh)/2,dw,dh);
+}else{
+ const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#a8c18a');sky.addColorStop(1,'#718f5b');rect(0,0,W,H,sky);
+ for(let y=-24;y<25;y++)for(let x=-30;x<31;x++){let col=((x+y)%2===0)?'#91aa70':'#879f68';tile(x,y,col)}
+ for(let i=-18;i<19;i++){let a=iso(i,-1),b=iso(i+1,-1);line(a.x,a.y,b.x,b.y,'#cbb48788',7*scale)}
+ for(let i=0;i<42;i++){let x=((i*37)%43)-21,y=((i*19)%39)-19;if(Math.abs(x)<10&&Math.abs(y)<8)continue;let p=iso(x,y);ellipse(p.x,p.y,7*scale,3*scale,'#405a3588');rect(p.x-1.5*scale,p.y-13*scale,3*scale,14*scale,'#745033');ellipse(p.x,p.y-15*scale,9*scale,7*scale,'#416c3d')}
+}
 [...buildings].sort((a,b)=>(a.x+a.y)-(b.x+b.y)).forEach(drawBuilding);
 if(selected){ctx.fillStyle='#ffedb5';ctx.font='bold 12px Tahoma';ctx.textAlign='center';ctx.fillText('حدد موقع البناء على الخريطة',W/2,H-88)}
 }
