@@ -117,7 +117,7 @@ function panelShow(tab){
 }
 document.querySelectorAll('#mobileNav button').forEach(b=>b.addEventListener('click',()=>{
  const tab=b.dataset.tab;
- if(tab==='build'){panelShow('build');document.querySelector('.buildpanel').classList.add('open')}
+ if(tab==='build'){panelShow('build');document.querySelector('.buildpanel').classList.remove('open')}
  else{document.querySelector('.buildpanel').classList.remove('open');panelShow(tab)}
 }));
 panel.addEventListener('click',e=>{
