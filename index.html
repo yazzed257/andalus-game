@@ -55,10 +55,21 @@ body{background:#130d0b url('') center/cover fixed}
 @media(min-width:481px){.kingdom{height:680px}.sprite{width:145px!important;height:138px!important}}
 
 
+
+/* Step 1 — terrain viewport and independent map camera */
+.kingdom.map-viewport{position:relative;height:calc(100vw * 1.43);min-height:550px;max-height:780px;overflow:hidden;border-radius:0;border:0;background:#8f8968;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.kingdom.map-viewport:active{cursor:grabbing}
+.kingdom.map-viewport:before{display:none}
+.map-camera{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform;touch-action:none}
+.map-terrain{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
+@media(min-width:481px){.kingdom.map-viewport{height:680px}}
+/* Building plots are intentionally empty in Step 1. */
+#cityMap,.city-side,.city-caption,.city-compass,.city-quest{display:none!important}
+
 </style></head><body><main class="app">
 <header class="game-hud"><div class="hud-top"><div class="player-badge"><span class="avatar">👑</span><span><b>عبدالرحمن</b><small>المستوى 14 · VIP 3</small></span></div><div class="hud-rank">🏆</div></div><div class="hud-power"><span>⚔️ قوة المملكة <b id="kingdomPowerHud">600</b></span><span>⚜ الأندلس · Lv.<b id="kingdomLevel">1</b></span></div></header>
 <section class="resources"><div class="res">🪵 خشب<b id="wood">1,800</b><small>+</small></div><div class="res">🪨 حجر<b id="stone">1,500</b><small>+</small></div><div class="res">🪙 ذهب<b id="gold">1,200</b><small>+</small></div><div class="res">🌾 طعام<b id="food">2,200</b><small>+</small></div></section>
-<div class="city-heading"><b>🏰 عاصمة الأندلس</b><small>اضغط على المبنى لإدارته</small></div><section class="kingdom" aria-label="خريطة المملكة"><div class="city-caption">مدينة قرطبة · عاصمة الأندلس</div><div class="city-compass">✥</div><div id="cityMap"></div><div class="city-side left"><button data-tab="tasks">🎁<small>الأحداث</small></button><button data-tab="market">🛒<small>التجارة</small></button><button data-tab="build">🏗️<small>البناء</small></button></div><div class="city-side right"><button data-tab="army">⚔️<small>الجيش</small></button><button data-tab="tasks">❔<small>المساعدة</small></button></div><div class="city-quest">📜 المهمة الحالية: طوّر مبنى واحدًا <b>›</b></div></section>
+<div class="city-heading"><b>🏰 عاصمة الأندلس</b><small>اضغط على المبنى لإدارته</small></div><section class="kingdom map-viewport" id="mapViewport" aria-label="خريطة المملكة القابلة للتحريك والتكبير"><div class="map-camera" id="mapCamera"><img class="map-terrain" src="assets/terrain-base.svg" alt="التضاريس الأساسية لمدينة الأندلس"/></div></section>
 
 <section id="homePanel" class="panel show"><div class="city-summary"><span>الإنتاج: <b id="productionSummary">طعام +35/د</b></span><span>قوة المملكة: <b id="kingdomPowerSummary">600</b></span></div></section>
 <section id="buildPanel" class="panel"><div class="section-title"><span>قائمة البناء</span><small>20 مبنى متاحًا</small></div><div class="cards" id="buildingCards"></div></section>
@@ -154,19 +165,8 @@ function render(){
  renderCards();renderTasks();
 }
 function renderMap(){
- const host=$('cityMap');if(!host)return;host.innerHTML='';
- // Existing buildings are arranged around a tiled central plaza. Empty plots stay in the build menu.
- const spots=[[0,39,25],[1,69,57],[2,12,49],[3,70,42],[5,15,72]];
- spots.forEach(([id,x,y])=>{
-  if(!state.built.includes(id))return;
-  const node=document.createElement('button');
-  node.type='button';node.className='sprite';
-  node.style.left=x+'%';node.style.top=y+'%';
-  node.dataset.building=buildings[id][0];node.setAttribute('aria-label',buildings[id][0]);
-  const label=document.createElement('span');label.className='maplabel';
-  label.textContent=buildings[id][0]+' · Lv.'+level(id);
-  node.appendChild(label);node.addEventListener('click',()=>openBuilding(id));host.appendChild(node);
- });
+ // Step 1 intentionally contains terrain and empty plot anchors only.
+ const host=$('cityMap');if(host)host.replaceChildren();
 }
 function renderCards(){
  const cards=$('buildingCards');cards.innerHTML='';
@@ -266,7 +266,40 @@ function taskRow(key,label,reward,eligible){
 }
 function tick(){applyProduction(10);state.lastTick=Date.now();saveState();render()}
 syncClock();render();saveState();setInterval(tick,10000);
-</script></body></html>
+</script>
+<script>
+(()=>{
+ const viewport=document.getElementById('mapViewport'),camera=document.getElementById('mapCamera');
+ if(!viewport||!camera)return;
+ let scale=1,tx=0,ty=0,start=null,pointers=new Map(),pinchStart=null;
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ function apply(){camera.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')'}
+ function point(e){const r=viewport.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+ function midpoint(a,b){return {x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
+ function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+ viewport.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  viewport.setPointerCapture(e.pointerId);const p=point(e);pointers.set(e.pointerId,p);
+  if(pointers.size===1)start={p,tx,ty};
+  if(pointers.size===2){const a=[...pointers.values()];pinchStart={distance:dist(a[0],a[1]),scale,mid:midpoint(a[0],a[1]),tx,ty}}
+ });
+ viewport.addEventListener('pointermove',e=>{
+  if(!pointers.has(e.pointerId))return;
+  const p=point(e);pointers.set(e.pointerId,p);
+  if(pointers.size===1&&start){tx=start.tx+(p.x-start.p.x);ty=start.ty+(p.y-start.p.y);apply()}
+  if(pointers.size===2&&pinchStart){
+   const a=[...pointers.values()],mid=midpoint(a[0],a[1]),next=clamp(pinchStart.scale*dist(a[0],a[1])/Math.max(1,pinchStart.distance),.85,2.8);
+   const ratio=next/pinchStart.scale;tx=mid.x-(pinchStart.mid.x-pinchStart.tx)*ratio;ty=mid.y-(pinchStart.mid.y-pinchStart.ty)*ratio;scale=next;apply()
+  }
+ });
+ function release(e){pointers.delete(e.pointerId);if(pointers.size<2)pinchStart=null;if(pointers.size===1){const [id,p]=[...pointers.entries()][0];start={p,tx,ty}}else start=null}
+ viewport.addEventListener('pointerup',release);viewport.addEventListener('pointercancel',release);viewport.addEventListener('lostpointercapture',release);
+ viewport.addEventListener('wheel',e=>{e.preventDefault();const p=point(e),old=scale;scale=clamp(scale*(e.deltaY<0?1.12:.89),.85,2.8);const k=scale/old;tx=p.x-(p.x-tx)*k;ty=p.y-(p.y-ty)*k;apply()},{passive:false});
+ viewport.addEventListener('dblclick',e=>{const p=point(e),old=scale;scale=scale<1.4?1.7:1;const k=scale/old;tx=p.x-(p.x-tx)*k;ty=p.y-(p.y-ty)*k;apply()});
+})();
+</script>
+
+</body></html>
 <style>
 /* Legacy prototype artwork removed; keep only functional hit targets and layout. */
 .kingdom{background:radial-gradient(ellipse at 50% 42%,#536b47 0%,#344c39 58%,#1d3028 100%);background-image:none}
