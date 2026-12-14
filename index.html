@@ -194,7 +194,7 @@ const mapAssets=[
  {id:21,file:'medical_tent.png',label:'الخيمة الطبية',x:50,y:94,min:2,out:true},
  {id:5,file:'food_farm.png',label:'مزرعة الطعام',x:16,y:86,min:1,out:true},
  {id:22,file:'wheat_farm.png',label:'مزرعة القمح',x:84,y:86,min:2,out:true},
- {id:6,file:'wood_camp.png',label:'معسكر الأخشاب',x:15,y:18,min:1,out:true},
+ {id:6,file:null,icon:'🌲',label:'معسكر الأخشاب',x:15,y:18,min:1,out:true},
  {id:23,file:'iron_mine.png',label:'منجم الحديد',x:85,y:18,min:3,out:true}
 ];
 function renderMap(){
@@ -205,8 +205,10 @@ function renderMap(){
   button.className='map-building'+(built?' built':'')+(locked&&!built?' locked':'')+(item.out?' outside':'');
   button.style.left=item.x+'%';button.style.top=item.y+'%';
   button.setAttribute('aria-label',item.label+(locked?'، مقفل حتى مستوى '+item.min:''));
-  if(built){
+  if(built&&item.file){
    const img=document.createElement('img');img.src='assets/'+item.file;img.alt=item.label;img.draggable=false;button.appendChild(img);
+  }else if(built){
+   const marker=document.createElement('span');marker.className='plot-marker';marker.textContent=item.icon||'🏗️';button.appendChild(marker);
   }else{
    const marker=document.createElement('span');marker.className='plot-marker';marker.textContent=locked?'🔒':'+';button.appendChild(marker);
   }
