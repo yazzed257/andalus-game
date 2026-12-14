@@ -66,10 +66,25 @@ body{background:#130d0b url('') center/cover fixed}
 /* Building plots are intentionally empty in Step 1. */
 #cityMap,.city-side,.city-caption,.city-compass,.city-quest{display:none!important}
 
+
+/* Integrated isolated isometric building assets over the terrain image */
+.map-camera{overflow:visible}
+.map-objects{position:absolute;inset:0;pointer-events:none}
+.map-building{position:absolute;transform:translate(-50%,-50%);width:25%;height:16%;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;flex-direction:column;pointer-events:auto;cursor:pointer;z-index:3;touch-action:manipulation}
+.map-building img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 7px 5px #21170d99);pointer-events:none;user-select:none;-webkit-user-drag:none}
+.map-building.outside{width:21%;height:13%;z-index:2}
+.map-building-label{position:absolute;bottom:-5px;right:50%;transform:translateX(50%);white-space:nowrap;max-width:150%;padding:4px 7px;border:1px solid #d4b16a;border-radius:8px;background:linear-gradient(180deg,#51301e,#241710);color:#fff0c9;font:10px Tahoma,Arial,sans-serif;box-shadow:0 2px 6px #0009;text-shadow:0 1px 2px #000}
+.map-building.locked .map-building-label{border-color:#8d8878;color:#d5d0c1}
+.plot-marker{display:grid;place-items:center;width:38px;height:38px;border:2px dashed #f1d69a;border-radius:50%;background:#34261dcc;color:#ffe2a1;font-size:24px;box-shadow:0 3px 9px #0008}
+.map-building.locked .plot-marker{border-color:#aaa18b;background:#25241fcc;font-size:18px}
+.map-building:focus-visible{outline:2px solid #ffdf91;outline-offset:3px;border-radius:10px}
+.thumb{background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important}
+@media(max-width:380px){.map-building{width:27%;height:15%}.map-building.outside{width:22%;height:12%}.map-building-label{font-size:8px;padding:3px 5px}}
+
 </style></head><body><main class="app">
 <header class="game-hud"><div class="hud-top"><div class="player-badge"><span class="avatar">👑</span><span><b>عبدالرحمن</b><small>المستوى 14 · VIP 3</small></span></div><div class="hud-rank">🏆</div></div><div class="hud-power"><span>⚔️ قوة المملكة <b id="kingdomPowerHud">600</b></span><span>⚜ الأندلس · Lv.<b id="kingdomLevel">1</b></span></div></header>
 <section class="resources"><div class="res">🪵 خشب<b id="wood">1,800</b><small>+</small></div><div class="res">🪨 حجر<b id="stone">1,500</b><small>+</small></div><div class="res">🪙 ذهب<b id="gold">1,200</b><small>+</small></div><div class="res">🌾 طعام<b id="food">2,200</b><small>+</small></div></section>
-<div class="city-heading"><b>🏰 عاصمة الأندلس</b><small>اضغط على المبنى لإدارته</small></div><section class="kingdom map-viewport" id="mapViewport" aria-label="خريطة المملكة القابلة للتحريك والتكبير"><div class="map-camera" id="mapCamera"><img class="map-terrain" src="assets/terrain-base.svg" alt="التضاريس الأساسية لمدينة الأندلس"/></div></section>
+<div class="city-heading"><b>🏰 عاصمة الأندلس</b><small>اضغط على المبنى لإدارته</small></div><section class="kingdom map-viewport" id="mapViewport" aria-label="خريطة المملكة القابلة للتحريك والتكبير"><div class="map-camera" id="mapCamera"><img class="map-terrain" src="assets/terrain-base.webp" alt="تضاريس مدينة الأندلس"/><div class="map-objects" id="mapObjects"></div></div></section>
 
 <section id="homePanel" class="panel show"><div class="city-summary"><span>الإنتاج: <b id="productionSummary">طعام +35/د</b></span><span>قوة المملكة: <b id="kingdomPowerSummary">600</b></span></div></section>
 <section id="buildPanel" class="panel"><div class="section-title"><span>قائمة البناء</span><small>20 مبنى متاحًا</small></div><div class="cards" id="buildingCards"></div></section>
@@ -100,7 +115,11 @@ const buildings=[
  ['برج الحراسة','كشف الأخطار حول المملكة',16],
  ['السور الدفاعي','رفع دفاعات المملكة',17],
  ['الحديقة','تحسين ازدهار المملكة',18],
- ['الميناء','فتح التجارة البحرية',19]
+ ['الميناء','فتح التجارة البحرية',19],
+ ['ثكنة الرماة','تدريب وحدات الرماة',20],
+ ['الخيمة الطبية','علاج وإسعاف القوات',21],
+ ['مزرعة القمح','إنتاج القمح والغذاء',22],
+ ['منجم الحديد','استخراج الحديد للمملكة',23]
 ];
 const STORAGE_KEY='andalus_kingdom_save_v1';
 const initialState={
@@ -164,9 +183,42 @@ function render(){
  renderMap();
  renderCards();renderTasks();
 }
+const mapAssets=[
+ {id:0,file:'palace.png',label:'القصر',x:50,y:25,min:1},
+ {id:1,file:'mosque.png',label:'المسجد',x:73,y:43,min:1},
+ {id:14,file:'library.png',label:'مكتبة الأبحاث',x:27,y:43,min:2},
+ {id:4,file:'cavalry_barracks.png',label:'ثكنة الفرسان',x:72,y:65,min:2},
+ {id:20,file:'archer_barracks.png',label:'ثكنة الرماة',x:29,y:65,min:2},
+ {id:3,file:'infantry_barracks.png',label:'ثكنة المشاة',x:50,y:78,min:1},
+ {id:2,file:'market.png',label:'السوق',x:50,y:52,min:1},
+ {id:21,file:'medical_tent.png',label:'الخيمة الطبية',x:50,y:94,min:2,out:true},
+ {id:5,file:'food_farm.png',label:'مزرعة الطعام',x:16,y:86,min:1,out:true},
+ {id:22,file:'wheat_farm.png',label:'مزرعة القمح',x:84,y:86,min:2,out:true},
+ {id:6,file:'wood_camp.png',label:'معسكر الأخشاب',x:15,y:18,min:1,out:true},
+ {id:23,file:'iron_mine.png',label:'منجم الحديد',x:85,y:18,min:3,out:true}
+];
 function renderMap(){
- // Step 1 intentionally contains terrain and empty plot anchors only.
- const host=$('cityMap');if(host)host.replaceChildren();
+ const host=$('mapObjects');if(!host)return;host.replaceChildren();
+ mapAssets.forEach(item=>{
+  const built=state.built.includes(item.id),locked=level(0)<item.min;
+  const button=document.createElement('button');button.type='button';
+  button.className='map-building'+(built?' built':'')+(locked&&!built?' locked':'')+(item.out?' outside':'');
+  button.style.left=item.x+'%';button.style.top=item.y+'%';
+  button.setAttribute('aria-label',item.label+(locked?'، مقفل حتى مستوى '+item.min:''));
+  if(built){
+   const img=document.createElement('img');img.src='assets/'+item.file;img.alt=item.label;img.draggable=false;button.appendChild(img);
+  }else{
+   const marker=document.createElement('span');marker.className='plot-marker';marker.textContent=locked?'🔒':'+';button.appendChild(marker);
+  }
+  const label=document.createElement('span');label.className='map-building-label';
+  label.textContent=item.label+(built?' · Lv.'+level(item.id):locked?' · يفتح Lv.'+item.min:' · بناء');
+  button.appendChild(label);
+  button.addEventListener('click',()=>{
+   if(locked&&!built){toast('يفتح '+item.label+' عند وصول القلعة للمستوى '+item.min);return}
+   openBuilding(item.id);
+  });
+  host.appendChild(button);
+ });
 }
 function renderCards(){
  const cards=$('buildingCards');cards.innerHTML='';
@@ -174,7 +226,7 @@ function renderCards(){
   const isBuilt=state.built.includes(id),lv=level(id);
   const el=document.createElement('article');el.className='card';
   const thumb=document.createElement('div');thumb.className='thumb';
-  thumb.style.backgroundPosition=((b[2]%5)*25)+'% '+(Math.floor(b[2]/5)*33.333)+'%';
+  const asset=mapAssets.find(item=>item.id===id);if(asset){thumb.style.backgroundImage='url(assets/'+asset.file+')';thumb.style.backgroundSize='contain';thumb.style.backgroundRepeat='no-repeat';thumb.style.backgroundPosition='center';thumb.style.backgroundColor='#b9aa88';}
   const title=document.createElement('strong');title.textContent=b[0];
   const desc=document.createElement('small');desc.textContent=isBuilt?'المستوى '+lv+' · '+b[1]:'غير مبني · '+b[1];
   const btn=document.createElement('button');btn.textContent=isBuilt?'التفاصيل':'إنشاء المبنى';
@@ -207,6 +259,7 @@ function openBuilding(id){
 }
 function upgrade(){
  const id=selectedId,b=buildings[id],isBuilt=state.built.includes(id);
+ const mapItem=mapAssets.find(item=>item.id===id);if(mapItem&&level(0)<mapItem.min){toast('يتطلب مستوى القلعة '+mapItem.min+' لفتح '+mapItem.label);return}
  const cost=costs(id,!isBuilt);
  if(!canAfford(cost)){toast('الموارد غير كافية. تحتاج: '+costText(cost));return}
  if(isBuilt&&level(id)>=level(0)&&id!==0){toast('طوّر القلعة الرئيسية أولًا لفتح هذا المستوى');return}
