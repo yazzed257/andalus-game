@@ -8,6 +8,35 @@
 #game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}
 .top{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}.brand,.resources,.buildpanel,.bottom button{background:linear-gradient(#273d30ed,#14251fee);border:1px solid #c5a15b;box-shadow:0 3px 12px #17231666;border-radius:12px}.brand{padding:9px 13px;color:var(--gold);font-weight:bold}.brand small{display:block;color:#e8dfc7;font-size:10px;margin-top:3px}.resources{padding:10px;color:#f8e8bd;font-size:12px}.resources b{color:#ffe08a}.buildpanel{position:fixed;right:10px;top:88px;width:176px;padding:9px}.buildpanel h3{font-size:13px;color:var(--gold);margin:2px 3px 8px}.build{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:right;margin:5px 0;padding:8px 7px;border:1px solid #92794b;border-radius:8px;background:#354b39;color:#fff;font:11px Tahoma}.build:active,.build.active{background:#80602d;border-color:#f5d98f}.build em{font-style:normal;color:#ffdc88;font-size:10px}.bottom{position:fixed;bottom:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:end;gap:8px;pointer-events:none}.hint{max-width:65%;font-size:10px;line-height:1.6;background:#18291ddd;border:1px solid #a78b54;border-radius:10px;padding:8px}.bottom button{pointer-events:auto;color:#f7dda0;padding:9px 12px;font:11px Tahoma}.toast{position:fixed;top:75px;left:50%;transform:translateX(-50%);background:#17271f;border:1px solid #e5c276;padding:10px 14px;border-radius:10px;font-size:12px;display:none;white-space:nowrap}
 @media(max-width:600px){.buildpanel{top:auto;bottom:68px;width:150px;padding:6px}.buildpanel h3{font-size:11px}.build{font-size:10px;padding:7px 5px}.resources{font-size:10px;padding:8px}.brand{font-size:13px}.hint{font-size:9px}.bottom button{padding:8px;font-size:10px}}
+
+/* Mobile kingdom interface */
+@media(max-width:700px){
+ html,body{background:#18271e}
+ #game{inset:74px 0 76px}
+ .top{top:7px;left:8px;right:8px;align-items:center;gap:6px}
+ .brand{padding:7px 10px;font-size:13px;border-radius:10px}
+ .brand small{font-size:9px}
+ .resources{display:flex;gap:8px;align-items:center;padding:8px 9px;font-size:10px;border-radius:10px;white-space:nowrap}
+ .buildpanel{display:none;top:auto;bottom:83px;left:8px;right:8px;width:auto;max-height:42vh;overflow:auto;padding:9px;z-index:8}
+ .buildpanel.open{display:block}
+ .buildpanel h3{font-size:12px}
+ .build{display:inline-flex;width:calc(50% - 7px);margin:3px;padding:9px 7px;font-size:10px}
+ .bottom{bottom:7px;left:8px;right:8px;display:block}
+ .bottom .hint{display:none}
+ .bottom>div{display:none}
+ #mobileNav{position:fixed;z-index:10;bottom:7px;left:8px;right:8px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:6px;background:linear-gradient(#2a4033f5,#14251ff5);border:1px solid #c5a15b;border-radius:15px;box-shadow:0 4px 18px #0008}
+ #mobileNav button{border:0;border-radius:9px;background:transparent;color:#e8d5a8;padding:7px 2px;font:10px Tahoma;display:flex;flex-direction:column;align-items:center;gap:3px}
+ #mobileNav button.active{background:#80602d;color:#fff1c8}
+ #mobileNav strong{font-size:18px;font-weight:400}
+ #mobilePanel{position:fixed;z-index:9;left:8px;right:8px;bottom:79px;max-height:45vh;overflow:auto;display:none;padding:12px;background:linear-gradient(#293f32f7,#14251ff7);border:1px solid #c5a15b;border-radius:14px;box-shadow:0 6px 22px #0009}
+ #mobilePanel.show{display:block}
+ #mobilePanel h3{margin:0 0 10px;color:#f0d28e;font-size:14px}
+ #mobilePanel p{font-size:12px;line-height:1.7;color:#f1e6ca;margin:6px 0}
+ .actionGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+ .actionGrid button,.panelAction{border:1px solid #a88a50;border-radius:9px;background:#405641;color:#fff1cf;padding:10px;font:11px Tahoma}
+ .toast{top:82px;z-index:20;font-size:11px}
+}
+@media(min-width:701px){#mobileNav,#mobilePanel{display:none!important}}
 </style></head>
 <body><div id="game"><canvas id="world"></canvas></div>
 <div class="top"><div class="brand">⚔ الأندلس<small>ممالك العرب · عصر السلاطين</small></div><div class="resources">🪙 <b id="gold">1200</b>　🌾 <b id="food">850</b>　🪵 <b id="wood">700</b>　👥 <b id="people">120</b></div></div>
@@ -20,6 +49,7 @@
 <button class="build" data-kind="tower">🗼 برج الحراسة <em>160 🪙</em></button>
 </aside>
 <div class="bottom"><div class="hint">اسحب الخريطة للتحريك · قرّب وأبعد بإصبعين · اختر مبنى ثم المس أرض المملكة لتشييده</div><div><button id="home">⌂ المركز</button> <button id="zoomIn">＋</button> <button id="zoomOut">－</button></div></div><div class="toast" id="toast"></div>
+<nav id="mobileNav" aria-label="قائمة المملكة"><button data-tab="build"><strong>🏗️</strong>البناء</button><button data-tab="army"><strong>⚔️</strong>الجيش</button><button data-tab="quests"><strong>📜</strong>المهام</button><button data-tab="market"><strong>🏪</strong>السوق</button><button data-tab="kingdom"><strong>👑</strong>المملكة</button></nav><section id="mobilePanel"></section>
 <script>
 (()=>{'use strict';
 const c=document.getElementById('world'),ctx=c.getContext('2d');let W=0,H=0,dpr=1,scale=1,offsetX=0,offsetY=30,selected=null,gold=1200,food=850,wood=700,people=120,drag=null,pinch=null;
@@ -70,5 +100,38 @@ function pointerUp(e){if(!drag)return;const moved=drag.moved;drag=null;if(moved|
 c.addEventListener('pointerdown',pointerDown);c.addEventListener('pointermove',pointerMove);c.addEventListener('pointerup',pointerUp);c.addEventListener('pointercancel',()=>drag=null);
 c.addEventListener('wheel',e=>{scale=Math.max(.55,Math.min(1.8,scale*(e.deltaY<0?1.08:.92)));draw()},{passive:true});
 document.getElementById('home').onclick=()=>{scale=1;offsetX=0;offsetY=30;draw()};document.getElementById('zoomIn').onclick=()=>{scale=Math.min(1.8,scale*1.15);draw()};document.getElementById('zoomOut').onclick=()=>{scale=Math.max(.55,scale/1.15);draw()};
+
+const panel=document.getElementById('mobilePanel');
+const navButtons=[...document.querySelectorAll('#mobileNav button')];
+function panelShow(tab){
+ navButtons.forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+ panel.classList.add('show');
+ const data={
+ build:['تشييد مباني المملكة','اختر المبنى ثم المس موقعاً فارغاً في الخريطة.'],
+ army:['جيش الأندلس',`<p>👥 عدد السكان: <b>${people}</b></p><p>⚔️ حامية المملكة: <b>${Math.max(20,Math.floor(people*.35))}</b> جندي</p><div class="actionGrid"><button data-act="train">تجنيد 10 جنود · 100 🪙</button><button data-act="guard">تعزيز الحراسة · 80 🪙</button></div>`],
+ quests:['مهام السلطان','<p>📜 المهمة اليومية: شيد مبنى جديداً في مملكتك.</p><p>🎁 المكافأة: 150 ذهب + 100 خشب</p><button class="panelAction" data-act="reward">استلام المكافأة</button>'],
+ market:['السوق العربي','<p>تبادل الموارد لدعم توسع المملكة.</p><div class="actionGrid"><button data-act="buyfood">شراء 100 طعام · 50 🪙</button><button data-act="sellwood">بيع 100 خشب · +60 🪙</button></div>'],
+ kingdom:['ديوان المملكة',`<p>🏰 المباني المشيدة: <b>${buildings.length}</b></p><p>🪙 الذهب: <b>${gold}</b> · 🌾 الطعام: <b>${food}</b></p><p>🪵 الخشب: <b>${wood}</b> · 👥 السكان: <b>${people}</b></p><button class="panelAction" data-act="center">العودة إلى مركز المملكة</button>`]
+ };
+ const [title,body]=data[tab];panel.innerHTML='<h3>'+title+'</h3>'+(tab==='build'?'<div class="actionGrid">'+[...document.querySelectorAll('.build')].map(b=>'<button data-build="'+b.dataset.kind+'">'+b.textContent+'</button>').join('')+'</div>':body);
+}
+document.querySelectorAll('#mobileNav button').forEach(b=>b.addEventListener('click',()=>{
+ const tab=b.dataset.tab;
+ if(tab==='build'){panelShow('build');document.querySelector('.buildpanel').classList.add('open')}
+ else{document.querySelector('.buildpanel').classList.remove('open');panelShow(tab)}
+}));
+panel.addEventListener('click',e=>{
+ const build=e.target.closest('[data-build]');if(build){const kind=build.dataset.build;selected=kind;document.querySelectorAll('.build').forEach(x=>x.classList.toggle('active',x.dataset.kind===kind));toast('المس أرض المملكة لتشييد '+names[kind]);panel.classList.remove('show');return}
+ const act=e.target.closest('[data-act]')?.dataset.act;if(!act)return;
+ if(act==='train'){if(gold<100)return toast('الذهب لا يكفي');gold-=100;people+=10;toast('تم تجنيد 10 جنود')}
+ if(act==='guard'){if(gold<80)return toast('الذهب لا يكفي');gold-=80;toast('تم تعزيز حراسة القلعة')}
+ if(act==='reward'){gold+=150;wood+=100;toast('استلمت مكافأة المهمة')}
+ if(act==='buyfood'){if(gold<50)return toast('الذهب لا يكفي');gold-=50;food+=100;toast('تم شراء 100 طعام')}
+ if(act==='sellwood'){if(wood<100)return toast('الخشب لا يكفي');wood-=100;gold+=60;toast('تم بيع 100 خشب')}
+ if(act==='center'){scale=1;offsetX=0;offsetY=30;draw();toast('عدت إلى مركز المملكة')}
+ document.getElementById('gold').textContent=gold;document.getElementById('food').textContent=food;document.getElementById('wood').textContent=wood;document.getElementById('people').textContent=people;
+ if(act==='reward'||act==='buyfood'||act==='sellwood'||act==='train'||act==='guard')panelShow(act==='train'||act==='guard'?'army':act==='reward'?'quests':'market');
+});
+
 resize();
 })();</script></body></html>
