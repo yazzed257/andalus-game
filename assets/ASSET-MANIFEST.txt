@@ -1,0 +1,19 @@
+Andalusian Isometric Asset Pack
+
+Standalone transparent PNG crops (from the supplied 12-item grid):
+- palace.png
+- mosque.png
+- library.png
+- cavalry_barracks.png
+- archer_barracks.png
+- infantry_barracks.png
+- market.png
+- medical_tent.png
+- food_farm.png
+- wheat_farm.png
+- wood_camp.png
+- iron_mine.png
+
+The crop backgrounds were removed using edge-connected near-white background segmentation. Each crop is tightly trimmed with transparent padding.
+
+terrain-base.webp is the high-detail empty fortified city terrain map, included separately from the building assets.
