@@ -1,142 +1,230 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>الأندلس | ممالك العرب</title>
 <style>
-:root{--gold:#e8c77d;--ink:#17251d}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#8eaa76;font-family:Tahoma,Arial;color:#fff;touch-action:none}
-#game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}
-.top{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}.brand,.resources,.buildpanel,.bottom button{background:linear-gradient(#273d30ed,#14251fee);border:1px solid #c5a15b;box-shadow:0 3px 12px #17231666;border-radius:12px}.brand{padding:9px 13px;color:var(--gold);font-weight:bold}.brand small{display:block;color:#e8dfc7;font-size:10px;margin-top:3px}.resources{padding:10px;color:#f8e8bd;font-size:12px}.resources b{color:#ffe08a}.buildpanel{position:fixed;right:10px;top:88px;width:176px;padding:9px}.buildpanel h3{font-size:13px;color:var(--gold);margin:2px 3px 8px}.build{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:right;margin:5px 0;padding:8px 7px;border:1px solid #92794b;border-radius:8px;background:#354b39;color:#fff;font:11px Tahoma}.build:active,.build.active{background:#80602d;border-color:#f5d98f}.build em{font-style:normal;color:#ffdc88;font-size:10px}.bottom{position:fixed;bottom:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:end;gap:8px;pointer-events:none}.hint{max-width:65%;font-size:10px;line-height:1.6;background:#18291ddd;border:1px solid #a78b54;border-radius:10px;padding:8px}.bottom button{pointer-events:auto;color:#f7dda0;padding:9px 12px;font:11px Tahoma}.toast{position:fixed;top:75px;left:50%;transform:translateX(-50%);background:#17271f;border:1px solid #e5c276;padding:10px 14px;border-radius:10px;font-size:12px;display:none;white-space:nowrap}
-@media(max-width:600px){.buildpanel{top:auto;bottom:68px;width:150px;padding:6px}.buildpanel h3{font-size:11px}.build{font-size:10px;padding:7px 5px}.resources{font-size:10px;padding:8px}.brand{font-size:13px}.hint{font-size:9px}.bottom button{padding:8px;font-size:10px}}
-
-/* Mobile kingdom interface */
+:root{--gold:#e8c77d;--panel:#17291ff2;--line:#b99450}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#18271e;color:#fff;font-family:Tahoma,Arial;touch-action:none}
+#scene{position:fixed;inset:0;background:#87956e}
+#scene canvas{display:block;width:100%;height:100%;outline:0}
+.top{position:fixed;z-index:5;top:9px;left:9px;right:9px;display:flex;justify-content:space-between;align-items:flex-start;gap:7px;pointer-events:none}
+.brand,.resources,.buildpanel,.bottom button,#mobileNav,#mobilePanel{background:linear-gradient(160deg,#2b4234f5,#14241ef7);border:1px solid var(--line);box-shadow:0 4px 16px #0006;border-radius:12px}
+.brand{padding:9px 12px;color:var(--gold);font-weight:bold;font-size:14px}
+.brand small{display:block;color:#e6ddc5;font-size:9px;margin-top:4px;font-weight:normal}
+.resources{padding:10px 11px;color:#f8e8bd;font-size:11px;white-space:nowrap}
+.resources b{color:#ffe08a}
+.buildpanel{position:fixed;z-index:5;right:10px;top:86px;width:178px;padding:9px}
+.buildpanel h3{font-size:13px;color:var(--gold);margin:2px 3px 8px}
+.build{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:right;margin:5px 0;padding:9px 7px;border:1px solid #92794b;border-radius:8px;background:#354b39;color:#fff;font:11px Tahoma}
+.build.active,.build:active{background:#80602d;border-color:#f5d98f}
+.build em{font-style:normal;color:#ffdc88;font-size:10px}
+.bottom{position:fixed;z-index:5;bottom:9px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:end;pointer-events:none;gap:8px}
+.hint{max-width:65%;font-size:10px;line-height:1.6;background:#18291ddd;border:1px solid #a78b54;border-radius:10px;padding:8px}
+.bottom button{pointer-events:auto;color:#f7dda0;padding:9px 12px;font:11px Tahoma}
+.toast{position:fixed;z-index:20;top:78px;left:50%;transform:translateX(-50%);background:#17271f;border:1px solid #e5c276;padding:10px 14px;border-radius:10px;font-size:12px;display:none;white-space:nowrap;max-width:90vw}
+#mobileNav,#mobilePanel{display:none}
 @media(max-width:700px){
- html,body{background:#18271e}
- #game{inset:74px 0 76px}
- .top{top:7px;left:8px;right:8px;align-items:center;gap:6px}
- .brand{padding:7px 10px;font-size:13px;border-radius:10px}
- .brand small{font-size:9px}
- .resources{display:flex;gap:8px;align-items:center;padding:8px 9px;font-size:10px;border-radius:10px;white-space:nowrap}
- .buildpanel{display:none;top:auto;bottom:83px;left:8px;right:8px;width:auto;max-height:42vh;overflow:auto;padding:9px;z-index:8}
- .buildpanel.open{display:block}
- .buildpanel h3{font-size:12px}
- .build{display:inline-flex;width:calc(50% - 7px);margin:3px;padding:9px 7px;font-size:10px}
- .bottom{bottom:7px;left:8px;right:8px;display:block}
- .bottom .hint{display:none}
- .bottom>div{display:none}
- #mobileNav{position:fixed;z-index:10;bottom:7px;left:8px;right:8px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:6px;background:linear-gradient(#2a4033f5,#14251ff5);border:1px solid #c5a15b;border-radius:15px;box-shadow:0 4px 18px #0008}
- #mobileNav button{border:0;border-radius:9px;background:transparent;color:#e8d5a8;padding:7px 2px;font:10px Tahoma;display:flex;flex-direction:column;align-items:center;gap:3px}
+ #scene{inset:70px 0 72px}
+ .top{top:6px;left:7px;right:7px;align-items:center;gap:5px}
+ .brand{padding:7px 9px;font-size:12px}
+ .brand small{font-size:8px}
+ .resources{padding:8px 7px;font-size:9px;letter-spacing:-.2px}
+ .buildpanel{display:none}
+ .bottom{display:none}
+ #mobileNav{display:grid;position:fixed;z-index:10;bottom:6px;left:7px;right:7px;grid-template-columns:repeat(5,1fr);gap:4px;padding:5px}
+ #mobileNav button{border:0;border-radius:8px;background:transparent;color:#e8d5a8;padding:5px 1px;font:10px Tahoma;display:flex;flex-direction:column;align-items:center;gap:2px}
  #mobileNav button.active{background:#80602d;color:#fff1c8}
- #mobileNav strong{font-size:18px;font-weight:400}
- #mobilePanel{position:fixed;z-index:9;left:8px;right:8px;bottom:79px;max-height:45vh;overflow:auto;display:none;padding:12px;background:linear-gradient(#293f32f7,#14251ff7);border:1px solid #c5a15b;border-radius:14px;box-shadow:0 6px 22px #0009}
+ #mobileNav strong{font-size:17px;font-weight:400}
+ #mobilePanel{display:none;position:fixed;z-index:9;left:7px;right:7px;bottom:75px;max-height:43vh;overflow:auto;padding:11px}
  #mobilePanel.show{display:block}
- #mobilePanel h3{margin:0 0 10px;color:#f0d28e;font-size:14px}
- #mobilePanel p{font-size:12px;line-height:1.7;color:#f1e6ca;margin:6px 0}
- .actionGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
- .actionGrid button,.panelAction{border:1px solid #a88a50;border-radius:9px;background:#405641;color:#fff1cf;padding:10px;font:11px Tahoma}
- .toast{top:82px;z-index:20;font-size:11px}
+ #mobilePanel h3{margin:0 0 9px;color:#f0d28e;font-size:13px}
+ #mobilePanel p{font-size:11px;line-height:1.7;color:#f1e6ca;margin:5px 0}
+ .actionGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+ .actionGrid button,.panelAction{border:1px solid #a88a50;border-radius:8px;background:#405641;color:#fff1cf;padding:10px 6px;font:10px Tahoma}
+ .toast{top:76px;font-size:10px}
 }
-@media(min-width:701px){#mobileNav,#mobilePanel{display:none!important}}
-</style></head>
-<body><div id="game"><canvas id="world"></canvas></div>
-<div class="top"><div class="brand">⚔ الأندلس<small>ممالك العرب · عصر السلاطين</small></div><div class="resources">🪙 <b id="gold">1200</b>　🌾 <b id="food">850</b>　🪵 <b id="wood">700</b>　👥 <b id="people">120</b></div></div>
-<aside class="buildpanel"><h3>🏰 مباني المملكة</h3>
-<button class="build" data-kind="castle">🏰 قلعة السلطان <em>500 🪙</em></button>
-<button class="build" data-kind="barracks">⚔ ثكنة الجنود <em>250 🪙</em></button>
-<button class="build" data-kind="market">🏬 السوق العربي <em>180 🪙</em></button>
-<button class="build" data-kind="farm">🌴 مزرعة النخيل <em>120 🪙</em></button>
-<button class="build" data-kind="mosque">🕌 الجامع الكبير <em>300 🪙</em></button>
-<button class="build" data-kind="tower">🗼 برج الحراسة <em>160 🪙</em></button>
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="scene" aria-label="مشهد المملكة ثلاثي الأبعاد"></div>
+<header class="top">
+ <div class="brand">⚔ الأندلس<small>ممالك العرب · عصر السلاطين</small></div>
+ <div class="resources">🪙 <b id="gold">1200</b>　🌾 <b id="food">850</b>　🪵 <b id="wood">700</b>　👥 <b id="people">120</b></div>
+</header>
+<aside class="buildpanel">
+ <h3>🏰 مباني المملكة</h3>
+ <button class="build" data-kind="castle">🏰 قلعة السلطان <em>500 🪙</em></button>
+ <button class="build" data-kind="barracks">⚔ ثكنة الجنود <em>250 🪙</em></button>
+ <button class="build" data-kind="market">🏬 السوق العربي <em>180 🪙</em></button>
+ <button class="build" data-kind="farm">🌴 مزرعة النخيل <em>120 🪙</em></button>
+ <button class="build" data-kind="mosque">🕌 الجامع الكبير <em>300 🪙</em></button>
+ <button class="build" data-kind="tower">🗼 برج الحراسة <em>160 🪙</em></button>
 </aside>
-<div class="bottom"><div class="hint">اسحب الخريطة للتحريك · قرّب وأبعد بإصبعين · اختر مبنى ثم المس أرض المملكة لتشييده</div><div><button id="home">⌂ المركز</button> <button id="zoomIn">＋</button> <button id="zoomOut">－</button></div></div><div class="toast" id="toast"></div>
-<nav id="mobileNav" aria-label="قائمة المملكة"><button data-tab="build"><strong>🏗️</strong>البناء</button><button data-tab="army"><strong>⚔️</strong>الجيش</button><button data-tab="quests"><strong>📜</strong>المهام</button><button data-tab="market"><strong>🏪</strong>السوق</button><button data-tab="kingdom"><strong>👑</strong>المملكة</button></nav><section id="mobilePanel"></section>
-<script>
-(()=>{'use strict';
-const c=document.getElementById('world'),ctx=c.getContext('2d');const mapImage=new Image();mapImage.src='assets/andalus-map.jpg';mapImage.onload=()=>draw();let W=0,H=0,dpr=1,scale=1,offsetX=0,offsetY=30,selected=null,gold=1200,food=850,wood=700,people=120,drag=null,pinch=null;
+<div class="bottom"><div class="hint">اسحب لتحريك المملكة · قرّب وأبعد بإصبعين · اختر مبنى ثم اضغط على أرض المملكة لتشييده</div><div><button id="home">⌂ المركز</button> <button id="rotate">⟳ تدوير</button></div></div>
+<div class="toast" id="toast"></div>
+<nav id="mobileNav" aria-label="قائمة المملكة">
+ <button data-tab="build"><strong>🏗️</strong>البناء</button><button data-tab="army"><strong>⚔️</strong>الجيش</button><button data-tab="quests"><strong>📜</strong>المهام</button><button data-tab="market"><strong>🏪</strong>السوق</button><button data-tab="kingdom"><strong>👑</strong>المملكة</button>
+</nav>
+<section id="mobilePanel"></section>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+
+const host=document.querySelector('#scene');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x899777);
+scene.fog=new THREE.Fog(0x899777,65,125);
+const camera=new THREE.PerspectiveCamera(42,1,.1,220);
+camera.position.set(22,27,25);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+host.appendChild(renderer.domElement);
+
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.target.set(0,0,0);
+controls.enableDamping=true;
+controls.dampingFactor=.07;
+controls.enablePan=true;
+controls.screenSpacePanning=true;
+controls.minDistance=12;
+controls.maxDistance=62;
+controls.maxPolarAngle=Math.PI/2.15;
+if(innerWidth<700){controls.enableRotate=false;controls.rotateSpeed=.45;controls.panSpeed=.9}
+else{controls.enableRotate=true;controls.rotateSpeed=.65}
+
+scene.add(new THREE.HemisphereLight(0xfff1d8,0x58634a,2.0));
+const sun=new THREE.DirectionalLight(0xffe7bd,2.5);
+sun.position.set(-18,32,20);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+sun.shadow.camera.left=-42;sun.shadow.camera.right=42;sun.shadow.camera.top=42;sun.shadow.camera.bottom=-42;
+scene.add(sun);
+
+const mats={ground:new THREE.MeshStandardMaterial({color:0xcbb88d,roughness:1})};
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(64,64),mats.ground);
+ground.rotation.x=-Math.PI/2;ground.position.y=-.28;ground.receiveShadow=true;scene.add(ground);
+
+// Use the kingdom map as the actual ground artwork, with 3D buildings placed above it.
+new THREE.TextureLoader().load('assets/andalus-map.jpg',texture=>{
+ texture.colorSpace=THREE.SRGBColorSpace;
+ texture.anisotropy=renderer.capabilities.getMaxAnisotropy();
+ ground.material=new THREE.MeshStandardMaterial({map:texture,roughness:1});
+ ground.material.needsUpdate=true;
+},undefined,()=>showToast('تعذر تحميل صورة الخريطة؛ تم تشغيل أرضية بديلة'));
+
+const loader=new GLTFLoader();
+const modelUrls={castle:'assets/castle.gltf',barracks:'assets/barracks.gltf',market:'assets/market.gltf',farm:'assets/farm.gltf',mosque:'assets/mosque.gltf',tower:'assets/tower.gltf'};
+const modelCache={};
 const names={castle:'قلعة السلطان',barracks:'ثكنة الجنود',market:'السوق العربي',farm:'مزرعة النخيل',mosque:'الجامع الكبير',tower:'برج الحراسة'};
 const costs={castle:500,barracks:250,market:180,farm:120,mosque:300,tower:160};
-let buildings=[{kind:'castle',x:0,y:0},{kind:'mosque',x:-7,y:1},{kind:'market',x:7,y:-2},{kind:'barracks',x:-7,y:-7},{kind:'farm',x:8,y:7},{kind:'tower',x:-12,y:7},{kind:'tower',x:12,y:-8}];
-function resize(){dpr=Math.min(devicePixelRatio||1,2);const rect=c.getBoundingClientRect();W=Math.max(1,rect.width);H=Math.max(1,rect.height);c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw()}addEventListener('resize',resize);
-function iso(x,y){return {x:W/2+(x-y)*30*scale+offsetX,y:H/2+(x+y)*15*scale+offsetY}}
-function polygon(points,fill,stroke){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}}
-function tile(x,y,color){const p=iso(x,y),s=30*scale;polygon([{x:p.x,y:p.y},{x:p.x+s,y:p.y+s/2},{x:p.x,y:p.y+s},{x:p.x-s,y:p.y+s/2}],color,'#526b3e55')}
-function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
-function ellipse(x,y,rx,ry,color){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()}
-function line(x1,y1,x2,y2,color,width=1){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
-function towerShape(x,y,s,body='#d8bd88'){const w=18*s,h=36*s;polygon([{x:x-w/2,y},{x:x+w/2,y:y-5*s},{x:x+w/2,y:y+h-5*s},{x:x-w/2,y:y+h}],body,'#765b3b');polygon([{x:x+w/2,y:y-5*s},{x:x+w/2+7*s,y:y-10*s},{x:x+w/2+7*s,y:y+h-15*s},{x:x+w/2,y:y+h-5*s}],'#9c8057');rect(x-w/2+3*s,y+8*s,3*s,6*s,'#493d2c');rect(x+4*s,y+8*s,3*s,6*s,'#493d2c');polygon([{x:x-w/2-3*s,y:y},{x:x,y:y-14*s},{x:x+w/2+3*s,y:y-2*s}], '#8b4935','#563b2b');}
-function dome(x,y,r,s,color='#b68b50'){ellipse(x,y,r*s,r*.48*s,color);ctx.beginPath();ctx.arc(x,y,r*s,Math.PI,0);ctx.fillStyle=color;ctx.fill();line(x,y-r*s,x,y-(r+8)*s,'#e7c477',1.4*s);ellipse(x,y-(r+8)*s,2*s,2*s,'#f2d58e')}
-function castle(p,s=1){const x=p.x,y=p.y; // original illustrated desert fortress sprite
-polygon([{x:x-55*s,y:y-8*s},{x:x+5*s,y:y+13*s},{x:x+57*s,y:y-8*s},{x:x-2*s,y:y-30*s}],'#b59a6a','#765b3e');
-polygon([{x:x-52*s,y:y-12*s},{x:x+5*s,y:y+8*s},{x:x+5*s,y:y+45*s},{x:x-52*s,y:y+25*s}],'#c7ad7c','#765b3e');
-polygon([{x:x+5*s,y:y+8*s},{x:x+57*s,y:y-12*s},{x:x+57*s,y:y+24*s},{x:x+5*s,y:y+45*s}],'#a78b61','#765b3e');
-towerShape(x-42*s,y-28*s,.95*s);towerShape(x+45*s,y-28*s,.95*s);towerShape(x+4*s,y-48*s,1.08*s,'#dec99a');
-polygon([{x:x-11*s,y:y+40*s},{x:x+7*s,y:y+46*s},{x:x+7*s,y:y+20*s},{x:x-11*s,y:y+14*s}],'#573b2c');
-polygon([{x:x-10*s,y:y+14*s},{x:x-2*s,y:y+8*s},{x:x+7*s,y:y+14*s},{x:x-2*s,y:y+21*s}],'#70482f');
-for(let i=0;i<4;i++){rect(x+18*s+i*7*s,y+1*s,3*s,5*s,'#5a4932')}
+let gold=1200,food=850,wood=700,people=120,selected=null,rotating=false;
+let buildings=[];
+function showToast(message){const el=document.querySelector('#toast');if(!el)return;el.textContent=message;el.style.display='block';clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.style.display='none',2200)}
+function setResources(){document.querySelector('#gold').textContent=gold;document.querySelector('#food').textContent=food;document.querySelector('#wood').textContent=wood;document.querySelector('#people').textContent=people}
+function loadModel(kind){
+ if(modelCache[kind])return Promise.resolve(modelCache[kind].clone(true));
+ return new Promise((resolve,reject)=>loader.load(modelUrls[kind],g=>{
+  modelCache[kind]=g.scene;
+  resolve(g.scene.clone(true));
+ },undefined,reject));
 }
-function drawBuilding(b){const p=iso(b.x,b.y),s=scale;ellipse(p.x,p.y+7*s,43*s,15*s,'#263b2850');
-if(b.kind==='castle'){castle(p,1.08*s)}
-if(b.kind==='tower'){towerShape(p.x,p.y-28*s,1.35*s);ellipse(p.x,p.y+13*s,19*s,8*s,'#a48b64')}
-if(b.kind==='mosque'){polygon([{x:p.x-38*s,y:p.y},{x:p.x+35*s,y:p.y-13*s},{x:p.x+35*s,y:p.y+12*s},{x:p.x-38*s,y:p.y+25*s}],'#d7c49a','#795f40');polygon([{x:p.x-38*s,y:p.y},{x:p.x,y:p.y-17*s},{x:p.x+35*s,y:p.y-3*s},{x:p.x-1*s,y:p.y+15*s}],'#ead8ad','#795f40');dome(p.x-2*s,p.y-18*s,17,1*s,'#b58b4c');towerShape(p.x+29*s,p.y-35*s,.48*s);rect(p.x-7*s,p.y+5*s,10*s,18*s,'#5d4934')}
-if(b.kind==='market'){polygon([{x:p.x-37*s,y:p.y},{x:p.x+32*s,y:p.y-13*s},{x:p.x+32*s,y:p.y+12*s},{x:p.x-37*s,y:p.y+25*s}],'#b78c59','#715033');polygon([{x:p.x-37*s,y:p.y},{x:p.x-4*s,y:p.y-20*s},{x:p.x+32*s,y:p.y-13*s},{x:p.x-1*s,y:p.y+7*s}],'#e1c18a','#715033');for(let i=0;i<4;i++){line(p.x-25*s+i*15*s,p.y+2*s,p.x-25*s+i*15*s,p.y+17*s,'#6b4930',2*s)}}
-if(b.kind==='barracks'){polygon([{x:p.x-32*s,y:p.y},{x:p.x+32*s,y:p.y-12*s},{x:p.x+32*s,y:p.y+12*s},{x:p.x-32*s,y:p.y+24*s}],'#a88c62','#684e34');polygon([{x:p.x-32*s,y:p.y},{x:p.x,y:p.y-22*s},{x:p.x+32*s,y:p.y-12*s},{x:p.x,y:p.y+10*s}],'#c6a878','#684e34');polygon([{x:p.x-19*s,y:p.y-10*s},{x:p.x,y:p.y-25*s},{x:p.x+19*s,y:p.y-18*s},{x:p.x,y:p.y-3*s}],'#8d4d35')}
-if(b.kind==='farm'){for(let i=0;i<3;i++){const xx=p.x+(i-1)*22*s;line(xx,p.y+5*s,xx-3*s,p.y-22*s,'#6b4a2c',3*s);for(let j=0;j<5;j++){const a=j*1.25;line(xx-3*s,p.y-18*s,xx+Math.cos(a)*18*s,p.y-24*s+Math.sin(a)*8*s,'#326d3d',3*s)}}ellipse(p.x,p.y+9*s,37*s,12*s,'#8a9b50')}
+async function addBuilding(kind,x,z,initial=false){
+ try{
+  const model=await loadModel(kind);
+  model.position.set(x,0,z);
+  const scales={castle:1.28,barracks:1.05,market:1.05,farm:1.05,mosque:1.12,tower:1.15};
+  model.scale.setScalar(scales[kind]||1);
+  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material=o.material.clone();o.material.roughness=.86}}});
+  scene.add(model);buildings.push({kind,x,z,object:model});
+  return true;
+ }catch(error){console.error('Model load failed:',kind,error);showToast('تعذر تحميل '+names[kind]+'؛ تحقق من ملفات المبنى');return false}
 }
-function draw(){if(!W)return;ctx.clearRect(0,0,W,H);
-if(mapImage.complete&&mapImage.naturalWidth){
- const iw=mapImage.naturalWidth,ih=mapImage.naturalHeight;
- const cover=Math.max(W/iw,H/ih),dw=iw*cover,dh=ih*cover;
- ctx.drawImage(mapImage,(W-dw)/2,(H-dh)/2,dw,dh);
-}else{
- const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#a8c18a');sky.addColorStop(1,'#718f5b');rect(0,0,W,H,sky);
- for(let y=-24;y<25;y++)for(let x=-30;x<31;x++){let col=((x+y)%2===0)?'#91aa70':'#879f68';tile(x,y,col)}
- for(let i=-18;i<19;i++){let a=iso(i,-1),b=iso(i+1,-1);line(a.x,a.y,b.x,b.y,'#cbb48788',7*scale)}
- for(let i=0;i<42;i++){let x=((i*37)%43)-21,y=((i*19)%39)-19;if(Math.abs(x)<10&&Math.abs(y)<8)continue;let p=iso(x,y);ellipse(p.x,p.y,7*scale,3*scale,'#405a3588');rect(p.x-1.5*scale,p.y-13*scale,3*scale,14*scale,'#745033');ellipse(p.x,p.y-15*scale,9*scale,7*scale,'#416c3d')}
-}
-[...buildings].sort((a,b)=>(a.x+a.y)-(b.x+b.y)).forEach(drawBuilding);
-if(selected){ctx.fillStyle='#ffedb5';ctx.font='bold 12px Tahoma';ctx.textAlign='center';ctx.fillText('حدد موقع البناء على الخريطة',W/2,H-88)}
-}
-function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.style.display='none',1900)}
-document.querySelectorAll('.build').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.build').forEach(x=>x.classList.remove('active'));btn.classList.add('active');selected=btn.dataset.kind;toast('اختر موقع '+names[selected]+' على الخريطة')}));
-function screenToWorld(px,py){const x=(px-W/2-offsetX)/(30*scale),y=(py-H/2-offsetY)/(15*scale);return {x:(x+y)/2,y:(y-x)/2}}
-function pointerDown(e){if(e.pointerType==='touch'&&e.isPrimary===false)return;const r=c.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top,ox:offsetX,oy:offsetY,moved:false};c.setPointerCapture(e.pointerId)}
-function pointerMove(e){if(!drag)return;const r=c.getBoundingClientRect(),dx=(e.clientX-r.left)-drag.x,dy=(e.clientY-r.top)-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true;if(drag.moved){offsetX=drag.ox+dx;offsetY=drag.oy+dy;draw()}}
-function pointerUp(e){if(!drag)return;const moved=drag.moved;drag=null;if(moved||!selected)return;const r=c.getBoundingClientRect();const w=screenToWorld(e.clientX-r.left,e.clientY-r.top);const gx=Math.round(w.x/2)*2,gy=Math.round(w.y/2)*2;if(Math.abs(gx)>22||Math.abs(gy)>22)return toast('اختر موقعاً داخل حدود المملكة');const cost=costs[selected];if(gold<cost)return toast('الذهب لا يكفي');gold-=cost;document.getElementById('gold').textContent=gold;buildings.push({kind:selected,x:gx,y:gy});people+=8;document.getElementById('people').textContent=people;toast('تم تشييد '+names[selected]);document.querySelectorAll('.build').forEach(x=>x.classList.remove('active'));selected=null;draw()}
-c.addEventListener('pointerdown',pointerDown);c.addEventListener('pointermove',pointerMove);c.addEventListener('pointerup',pointerUp);c.addEventListener('pointercancel',()=>drag=null);
-c.addEventListener('wheel',e=>{scale=Math.max(.55,Math.min(1.8,scale*(e.deltaY<0?1.08:.92)));draw()},{passive:true});
-document.getElementById('home').onclick=()=>{scale=1;offsetX=0;offsetY=30;draw()};document.getElementById('zoomIn').onclick=()=>{scale=Math.min(1.8,scale*1.15);draw()};document.getElementById('zoomOut').onclick=()=>{scale=Math.max(.55,scale/1.15);draw()};
+const initialBuildings=[['castle',0,0],['mosque',-8,1],['market',8,-2],['barracks',-8,-8],['farm',9,8],['tower',-14,8],['tower',14,-9]];
+await Promise.all(initialBuildings.map(v=>addBuilding(v[0],v[1],v[2],true)));
+showToast('اكتمل تحميل مباني المملكة ثلاثية الأبعاد');
 
-const panel=document.getElementById('mobilePanel');
+function resize(){
+ const r=host.getBoundingClientRect();
+ const w=Math.max(1,r.width),h=Math.max(1,r.height);
+ camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);
+}
+addEventListener('resize',()=>{if(innerWidth<700){controls.enableRotate=false}else{controls.enableRotate=true}resize()});
+resize();
+
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+let down=null;
+renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY}});
+renderer.domElement.addEventListener('pointerup',async e=>{
+ if(!down)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;
+ if(moved>8||!selected)return;
+ const rect=renderer.domElement.getBoundingClientRect();
+ pointer.x=((e.clientX-rect.left)/rect.width)*2-1;
+ pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
+ raycaster.setFromCamera(pointer,camera);
+ const hit=raycaster.intersectObject(ground,false)[0];
+ if(!hit)return;
+ const x=Math.round(hit.point.x/2)*2,z=Math.round(hit.point.z/2)*2;
+ if(Math.abs(x)>27||Math.abs(z)>27)return showToast('اختر موقعاً داخل حدود المملكة');
+ if(buildings.some(b=>Math.hypot(b.x-x,b.z-z)<3.4))return showToast('الموقع مشغول بمبنى آخر');
+ if(gold<costs[selected])return showToast('الذهب لا يكفي');
+ const kind=selected;gold-=costs[kind];
+ const ok=await addBuilding(kind,x,z);
+ if(ok){people+=8;setResources();showToast('تم تشييد '+names[kind]);selected=null;document.querySelectorAll('.build').forEach(b=>b.classList.remove('active'))}
+ else{gold+=costs[kind];setResources()}
+});
+function chooseBuilding(kind){
+ selected=kind;
+ document.querySelectorAll('.build').forEach(b=>b.classList.toggle('active',b.dataset.kind===kind));
+ showToast('اختر موقع '+names[kind]+' على أرض المملكة');
+}
+document.querySelectorAll('.build').forEach(b=>b.addEventListener('click',()=>chooseBuilding(b.dataset.kind)));
+document.querySelector('#home').onclick=()=>{controls.target.set(0,0,0);camera.position.set(22,27,25);controls.update()};
+document.querySelector('#rotate').onclick=()=>{rotating=!rotating;showToast(rotating?'تم تشغيل دوران الكاميرا':'تم إيقاف دوران الكاميرا')};
+
+const panel=document.querySelector('#mobilePanel');
 const navButtons=[...document.querySelectorAll('#mobileNav button')];
-function panelShow(tab){
+function showPanel(tab){
  navButtons.forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
  panel.classList.add('show');
- const data={
- build:['تشييد مباني المملكة','اختر المبنى ثم المس موقعاً فارغاً في الخريطة.'],
- army:['جيش الأندلس',`<p>👥 عدد السكان: <b>${people}</b></p><p>⚔️ حامية المملكة: <b>${Math.max(20,Math.floor(people*.35))}</b> جندي</p><div class="actionGrid"><button data-act="train">تجنيد 10 جنود · 100 🪙</button><button data-act="guard">تعزيز الحراسة · 80 🪙</button></div>`],
+ const views={
+ build:['تشييد مباني المملكة','<div class="actionGrid">'+Object.keys(names).map(k=>'<button data-build="'+k+'">'+names[k]+' · '+costs[k]+' 🪙</button>').join('')+'</div>'],
+ army:['جيش الأندلس','<p>👥 السكان: <b>'+people+'</b></p><p>⚔️ الحامية: <b>'+Math.max(20,Math.floor(people*.35))+'</b> جندي</p><div class="actionGrid"><button data-act="train">تجنيد 10 جنود · 100 🪙</button><button data-act="guard">تعزيز الحراسة · 80 🪙</button></div>'],
  quests:['مهام السلطان','<p>📜 المهمة اليومية: شيد مبنى جديداً في مملكتك.</p><p>🎁 المكافأة: 150 ذهب + 100 خشب</p><button class="panelAction" data-act="reward">استلام المكافأة</button>'],
  market:['السوق العربي','<p>تبادل الموارد لدعم توسع المملكة.</p><div class="actionGrid"><button data-act="buyfood">شراء 100 طعام · 50 🪙</button><button data-act="sellwood">بيع 100 خشب · +60 🪙</button></div>'],
- kingdom:['ديوان المملكة',`<p>🏰 المباني المشيدة: <b>${buildings.length}</b></p><p>🪙 الذهب: <b>${gold}</b> · 🌾 الطعام: <b>${food}</b></p><p>🪵 الخشب: <b>${wood}</b> · 👥 السكان: <b>${people}</b></p><button class="panelAction" data-act="center">العودة إلى مركز المملكة</button>`]
+ kingdom:['ديوان المملكة','<p>🏰 المباني المشيدة: <b>'+buildings.length+'</b></p><p>🪙 الذهب: <b>'+gold+'</b> · 🌾 الطعام: <b>'+food+'</b></p><p>🪵 الخشب: <b>'+wood+'</b> · 👥 السكان: <b>'+people+'</b></p><button class="panelAction" data-act="center">العودة إلى مركز المملكة</button>']
  };
- const [title,body]=data[tab];panel.innerHTML='<h3>'+title+'</h3>'+(tab==='build'?'<div class="actionGrid">'+[...document.querySelectorAll('.build')].map(b=>'<button data-build="'+b.dataset.kind+'">'+b.textContent+'</button>').join('')+'</div>':body);
+ const [title,body]=views[tab];panel.innerHTML='<h3>'+title+'</h3>'+body;
 }
 document.querySelectorAll('#mobileNav button').forEach(b=>b.addEventListener('click',()=>{
- const tab=b.dataset.tab;
- if(tab==='build'){panelShow('build');document.querySelector('.buildpanel').classList.remove('open')}
- else{document.querySelector('.buildpanel').classList.remove('open');panelShow(tab)}
+ if(b.dataset.tab==='build'){showPanel('build')}else showPanel(b.dataset.tab);
 }));
-panel.addEventListener('click',e=>{
- const build=e.target.closest('[data-build]');if(build){const kind=build.dataset.build;selected=kind;document.querySelectorAll('.build').forEach(x=>x.classList.toggle('active',x.dataset.kind===kind));toast('المس أرض المملكة لتشييد '+names[kind]);panel.classList.remove('show');return}
+panel.addEventListener('click',async e=>{
+ const build=e.target.closest('[data-build]');
+ if(build){chooseBuilding(build.dataset.build);panel.classList.remove('show');return}
  const act=e.target.closest('[data-act]')?.dataset.act;if(!act)return;
- if(act==='train'){if(gold<100)return toast('الذهب لا يكفي');gold-=100;people+=10;toast('تم تجنيد 10 جنود')}
- if(act==='guard'){if(gold<80)return toast('الذهب لا يكفي');gold-=80;toast('تم تعزيز حراسة القلعة')}
- if(act==='reward'){gold+=150;wood+=100;toast('استلمت مكافأة المهمة')}
- if(act==='buyfood'){if(gold<50)return toast('الذهب لا يكفي');gold-=50;food+=100;toast('تم شراء 100 طعام')}
- if(act==='sellwood'){if(wood<100)return toast('الخشب لا يكفي');wood-=100;gold+=60;toast('تم بيع 100 خشب')}
- if(act==='center'){scale=1;offsetX=0;offsetY=30;draw();toast('عدت إلى مركز المملكة')}
- document.getElementById('gold').textContent=gold;document.getElementById('food').textContent=food;document.getElementById('wood').textContent=wood;document.getElementById('people').textContent=people;
- if(act==='reward'||act==='buyfood'||act==='sellwood'||act==='train'||act==='guard')panelShow(act==='train'||act==='guard'?'army':act==='reward'?'quests':'market');
+ if(act==='train'){if(gold<100)return showToast('الذهب لا يكفي');gold-=100;people+=10;showToast('تم تجنيد 10 جنود')}
+ if(act==='guard'){if(gold<80)return showToast('الذهب لا يكفي');gold-=80;showToast('تم تعزيز حراسة القلعة')}
+ if(act==='reward'){gold+=150;wood+=100;showToast('استلمت مكافأة المهمة')}
+ if(act==='buyfood'){if(gold<50)return showToast('الذهب لا يكفي');gold-=50;food+=100;showToast('تم شراء 100 طعام')}
+ if(act==='sellwood'){if(wood<100)return showToast('الخشب لا يكفي');wood-=100;gold+=60;showToast('تم بيع 100 خشب')}
+ if(act==='center'){controls.target.set(0,0,0);camera.position.set(22,27,25);controls.update();showToast('عدت إلى مركز المملكة')}
+ setResources();
+ if(['train','guard'].includes(act))showPanel('army');
+ if(act==='reward')showPanel('quests');
+ if(['buyfood','sellwood'].includes(act))showPanel('market');
 });
-
-resize();
-})();</script></body></html>
+setResources();
+function animate(){requestAnimationFrame(animate);if(rotating){const p=camera.position.clone().sub(controls.target);p.applyAxisAngle(new THREE.Vector3(0,1,0),.002);camera.position.copy(controls.target.clone().add(p))}controls.update();renderer.render(scene,camera)}
+animate();
+</script>
+</body>
+</html>
