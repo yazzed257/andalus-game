@@ -17,7 +17,7 @@ header{padding:12px 13px 9px;background:linear-gradient(145deg,#174e60,#092b3a);
 .waterline{position:absolute;inset:37% 0 0;background:repeating-linear-gradient(174deg,transparent 0 27px,#a8e5e533 28px 30px);opacity:.75}
 .dock{position:absolute;bottom:76px;left:0;right:0;height:45px;background:repeating-linear-gradient(90deg,#8b542d 0 28px,#b57a43 29px 33px);border-block:5px solid #54351f;transform:skewY(-2deg);box-shadow:0 8px 10px #002b3a99}
 .building{position:absolute;z-index:3;bottom:111px;width:29%;height:170px;display:flex;align-items:end;justify-content:center;filter:drop-shadow(0 7px 5px #1a293388);cursor:pointer}
-.building svg{width:100%;height:100%;overflow:visible}.building:active{transform:scale(.97)}
+.building img{width:100%;height:100%;object-fit:contain;overflow:visible;filter:drop-shadow(0 5px 3px #17232b55)}.building:active{transform:scale(.97)}
 .ship{position:absolute;z-index:4;width:30%;height:115px;bottom:13px;filter:drop-shadow(0 6px 4px #002b3a99);animation:bob 3.5s ease-in-out infinite}
 .ship:nth-of-type(2){animation-delay:-1.3s}.ship:nth-of-type(3){animation-delay:-2.1s}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
@@ -52,7 +52,7 @@ header{padding:12px 13px 9px;background:linear-gradient(145deg,#174e60,#092b3a);
 @keyframes boatSailOne{0%,100%{transform:translate(0,0) rotate(-1deg)}25%{transform:translate(13px,-5px) rotate(1deg)}60%{transform:translate(-5px,-2px) rotate(-2deg)}}
 @keyframes boatSailTwo{0%,100%{transform:translate(0,0) rotate(1deg)}35%{transform:translate(-15px,-7px) rotate(-1deg)}70%{transform:translate(8px,-3px) rotate(2deg)}}
 @keyframes boatSailThree{0%,100%{transform:translate(0,0) rotate(-1deg)}30%{transform:translate(10px,-6px) rotate(1deg)}65%{transform:translate(-12px,-3px) rotate(-2deg)}}
-.ship svg{overflow:visible}
+.ship img{width:100%;height:100%;object-fit:contain;overflow:visible;display:block}
 .ship:after{content:"";position:absolute;left:17%;right:12%;bottom:3px;height:9px;border-radius:50%;background:#b9f5ff66;filter:blur(5px);animation:wake 2.4s ease-in-out infinite}
 @keyframes wake{0%,100%{opacity:.25;transform:scaleX(.7)}50%{opacity:.75;transform:scaleX(1.15)}}
 .building.b3:after{content:"";position:absolute;z-index:-1;left:34%;top:5%;width:140%;height:55%;background:linear-gradient(90deg,transparent,#fff3b333,transparent);clip-path:polygon(0 0,100% 40%,0 100%);pointer-events:none;animation:lighthouseBeam 5s ease-in-out infinite}
@@ -83,18 +83,18 @@ header{padding:12px 13px 9px;background:linear-gradient(145deg,#174e60,#092b3a);
 <div class="headline"><b>⚓ مينائي البحري</b><small>اضغط على أي مبنى لفتح خدماته</small></div>
 <section class="harbor" aria-label="مشهد الميناء">
 <div class="sun"></div><div class="waterline"></div><div class="island"></div><div class="scene-tip">🌊 خليج المرجان</div><div class="dock"></div>
-<div class="building b1" data-building="yard"><svg><use href="#shipyard"/></svg><span class="tag">متجر السفن · Lv.<i id="yardLv">1</i></span></div>
-<div class="building b2" data-building="store"><svg><use href="#fishstore"/></svg><span class="tag">مخزن السمك · Lv.<i id="storeLv">1</i></span></div>
-<div class="building b3" data-building="light"><svg><use href="#lighthouse"/></svg><span class="tag">المنارة · Lv.<i id="lightLv">1</i></span></div>
-<div class="ship boat1"><svg width="100%" height="100%"><use href="#boat"/></svg></div>
-<div class="ship boat2"><svg width="100%" height="100%"><use href="#boat"/></svg></div>
-<div class="ship boat3"><svg width="100%" height="100%"><use href="#boat"/></svg></div>
+<div class="building b1" data-building="yard"><img src="assets/shipyard.svg" alt="متجر السفن"><span class="tag">متجر السفن · Lv.<i id="yardLv">1</i></span></div>
+<div class="building b2" data-building="store"><img src="assets/fish-warehouse.svg" alt="مخزن السمك"><span class="tag">مخزن السمك · Lv.<i id="storeLv">1</i></span></div>
+<div class="building b3" data-building="light"><img src="assets/lighthouse.svg" alt="المنارة"><span class="tag">المنارة · Lv.<i id="lightLv">1</i></span></div>
+<div class="ship boat1"><img src="assets/boat-small.svg" alt="قارب الصياد"></div>
+<div class="ship boat2"><img src="assets/boat-medium.svg" alt="سفينة المرجان"></div>
+<div class="ship boat3"><img src="assets/boat-large.svg" alt="سفينة النوخذة"></div>
 </section>
 <section class="section"><div class="section-title"><span>🚢 أسطولي</span><small id="fleetCount">3 سفن في الميناء</small></div>
 <div class="shipyard">
-<div class="ship-card"><svg viewBox="0 0 180 115"><use href="#boat"/></svg><b>قارب الصياد</b><small>صيد قريب · سريع</small><button onclick="sendFishing(0)">إرسال للصيد</button></div>
-<div class="ship-card"><svg viewBox="0 0 180 115"><use href="#boat"/></svg><b>سفينة المرجان</b><small>صيد متوسط · سعة جيدة</small><button onclick="sendFishing(1)">إرسال للصيد</button></div>
-<div class="ship-card"><svg viewBox="0 0 180 115"><use href="#boat"/></svg><b>النوخذة</b><small>صيد بعيد · حمولة كبيرة</small><button onclick="sendFishing(2)">إرسال للصيد</button></div>
+<div class="ship-card"><img src="assets/boat-small.svg" alt="قارب الصياد" style="width:100%;height:75px;object-fit:contain"><b>قارب الصياد</b><small>صيد قريب · سريع</small><button onclick="sendFishing(0)">إرسال للصيد</button></div>
+<div class="ship-card"><img src="assets/boat-medium.svg" alt="سفينة المرجان" style="width:100%;height:75px;object-fit:contain"><b>سفينة المرجان</b><small>صيد متوسط · سعة جيدة</small><button onclick="sendFishing(1)">إرسال للصيد</button></div>
+<div class="ship-card"><img src="assets/boat-large.svg" alt="النوخذة" style="width:100%;height:75px;object-fit:contain"><b>النوخذة</b><small>صيد بعيد · حمولة كبيرة</small><button onclick="sendFishing(2)">إرسال للصيد</button></div>
 </div></section>
 <div class="info" id="status">⚓ أسطولك جاهز. أرسل سفنك للصيد واجمع الأسماك ثم بعها مقابل الذهب.</div>
 <nav class="nav"><button onclick="openBuilding('yard')"><span>🚢</span>متجر السفن</button><button onclick="openBuilding('store')"><span>🐟</span>مخزن السمك</button><button onclick="openBuilding('light')"><span>🗼</span>المنارة</button><button onclick="sellFish()"><span>🪙</span>سوق البيع</button></nav>
